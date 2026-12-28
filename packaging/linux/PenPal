@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# PenPal on Linux: started from its install folder with the Python environment install.sh set up there
+# (the system's GTK + WebKit, PenPal's libraries in .venv).
+cd "$(dirname "$(readlink -f "$0")")"
+exec .venv/bin/python -m penpal "$@"

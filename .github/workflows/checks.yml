@@ -1,0 +1,39 @@
+# Automatic checks for every pull request: code check, tests (Python and interface), translations complete – on Linux.
+# The same checks run before every commit on the teacher's computers (tools/checks.sh), so pushes need no run here.
+# Windows and macOS only by hand (Actions → checks → "Run workflow"): GitHub Free has 2,000 minutes a month, Windows
+# minutes count twice, Mac minutes ten times (#36).
+name: checks
+on:
+  pull_request:
+  workflow_dispatch:
+# a new push to the same pull request cancels the run still going for the old one (#96)
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'workflow_dispatch' && fromJSON('["ubuntu-latest", "windows-latest", "macos-latest"]') || fromJSON('["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: python -m pip install -r requirements-dev.txt
+      - name: Code check (ruff)
+        run: python -m ruff check penpal tests tools
+      - name: Tests (Python)
+        run: python -m pytest -q
+      - name: Tests (interface)
+        run: node --test tests/js/app.test.mjs
+      - name: Translations complete
+        run: node tools/check_i18n.mjs

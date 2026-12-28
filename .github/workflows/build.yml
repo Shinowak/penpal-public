@@ -1,0 +1,196 @@
+# Packaged apps for colleagues: Windows setup, macOS app (DMG), Linux archive.
+# Runs by hand (Actions → build → "Run workflow") and for every version tag (v0.2.0 …) – then also as a release.
+# Every package is installed and tried before anything is published; one that fails holds back all of them (#306, #311).
+name: build
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "all: build, try and publish – one system: only build and try it (GitHub minutes: Windows ×2, Mac ×10)"
+        type: choice
+        default: all
+        options: [all, windows, macos, linux]
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write   # releases (tags)
+  actions: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: ${{ fromJSON((inputs.only || 'all') == 'all' && '["windows", "macos", "linux"]' || format('["{0}"]', inputs.only)) }}
+    # macos-latest: Apple silicon (M1 and newer)
+    runs-on: ${{ fromJSON('{"windows":"windows-latest","macos":"macos-latest","linux":"ubuntu-24.04"}')[matrix.kind] }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      # Linux is not frozen: PenPal runs on the system's Python with the system's GTK + WebKit (a bundled WebKit/GLib
+      # broke on newer distributions – window blank or not opening). These are what install.sh asks colleagues for.
+      - name: Linux – window toolkit (GTK + WebKit from the system)
+        if: matrix.kind == 'linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-venv python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1
+      - name: Install
+        run: python -m pip install -r requirements-dev.txt
+      - name: Version
+        id: v
+        shell: bash
+        run: echo "version=$(python -c 'import penpal; print(penpal.VERSION)')" >> "$GITHUB_OUTPUT"
+      - name: Package (PyInstaller)
+        if: matrix.kind != 'linux'
+        run: python -m PyInstaller packaging/penpal.spec --noconfirm
+      - name: Self-test of the packaged app
+        if: matrix.kind != 'linux'   # Linux: install.sh runs it after installing (step "Linux archive")
+        shell: bash
+        run: |
+          case "${{ matrix.kind }}" in
+            windows) exe="dist/PenPal/PenPal.exe" ;;
+            macos)   exe="dist/PenPal.app/Contents/MacOS/PenPal" ;;
+          esac
+          "$exe" --self-test="$PWD/selftest.json" || true
+          cat selftest.json
+          python -c "import json,sys; sys.exit(0 if json.load(open('selftest.json'))['ok'] else 1)"
+      - name: Handschrift-Turbo and party model (each from its own newest Turbo pre-release – optional parts, #96)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" | jq -s 'add' > releases.json
+          mkdir -p dist/addons
+          for f in "PenPal-Handschrift-Turbo-${{ matrix.kind }}.zip" PenPal-party-model.zip; do
+            tag=$(python tools/turbo_editions.py newest "$f" < releases.json)
+            if [ -n "$tag" ] && gh release download "$tag" -R "${{ github.repository }}" -p "$f" -D dist/addons; then
+              echo "$f from $tag" >> "$GITHUB_STEP_SUMMARY"
+            else  # no package without a part the teacher expects in it (#306)
+              echo "::error title=$f is missing::No Turbo release holds $f, or it could not be downloaded – run build-turbo first."
+              exit 1
+            fi
+          done
+          python tools/turbo_editions.py unpack dist/addons   # a part that cannot be unpacked stops the build (#306)
+          ls -la dist/addons || true
+          [ -f "dist/addons/turbo/penpal-turbo" ] && chmod +x dist/addons/turbo/penpal-turbo || true
+      - name: Windows setup (Inno Setup)
+        if: matrix.kind == 'windows'
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          $extra = @()
+          if (Test-Path dist\addons\turbo) { $extra += "/DTurbo=..\..\dist\addons\turbo" }
+          if (Test-Path dist\addons\party) { $extra += "/DParty=..\..\dist\addons\party" }
+          & $iscc "/DVersion=${{ steps.v.outputs.version }}" @extra packaging\windows\penpal.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Windows – install like a colleague and try it
+        if: matrix.kind == 'windows'
+        timeout-minutes: 20   # a question nobody answers must not use up hours of build time
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          $app = "$env:RUNNER_TEMP\PenPal"
+          $setup = (Get-Item dist\PenPal-Setup-*.exe).FullName
+          $p = Start-Process $setup -Wait -PassThru -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART',
+            '/COMPONENTS=main,turbo,turbo\party', "/DIR=`"$app`"", "/LOG=`"$env:RUNNER_TEMP\setup.log`""
+          if ($p.ExitCode) { Get-Content "$env:RUNNER_TEMP\setup.log" -Tail 40; exit $p.ExitCode }
+          python tools/try_package.py "$app\PenPal.exe"
+      - name: macOS disk image
+        if: matrix.kind == 'macos'
+        run: |
+          # the Turbo and party's model inside the app, in Resources; signed again afterwards, or macOS may call a
+          # downloaded PenPal "damaged" (#311)
+          turbo=dist/PenPal.app/Contents/Resources/turbo
+          cp -R dist/addons/turbo "$turbo"
+          mkdir -p "$turbo/models" && cp -R dist/addons/party "$turbo/models/party"
+          codesign --force --sign - dist/PenPal.app
+          hdiutil create -volname PenPal -srcfolder dist/PenPal.app -ov -format UDZO "dist/PenPal-${{ steps.v.outputs.version }}-macOS.dmg"
+      - name: macOS – install like a colleague and try it
+        if: matrix.kind == 'macos'
+        timeout-minutes: 20
+        run: |
+          mkdir -p "$RUNNER_TEMP/dmg"
+          hdiutil attach -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg" dist/PenPal-*-macOS.dmg
+          mkdir "$RUNNER_TEMP/apps" && cp -R "$RUNNER_TEMP/dmg/PenPal.app" "$RUNNER_TEMP/apps/"
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          codesign --verify --deep --strict --verbose=2 "$RUNNER_TEMP/apps/PenPal.app"
+          python tools/try_package.py "$RUNNER_TEMP/apps/PenPal.app/Contents/MacOS/PenPal"
+          codesign --verify --deep --strict "$RUNNER_TEMP/apps/PenPal.app"   # using it changes nothing inside the app
+      - name: Linux archive
+        if: matrix.kind == 'linux'
+        run: |
+          # PenPal's source + the start script; install.sh sets up the Python environment on the colleague's computer
+          mkdir -p pkg/PenPal dist
+          cp -r penpal web requirements.txt LICENSE pkg/PenPal/
+          cp packaging/linux/PenPal pkg/PenPal/PenPal
+          find pkg/PenPal -name __pycache__ -prune -exec rm -rf {} +
+          cp packaging/linux/install.sh packaging/icons/penpal.png pkg/
+          # the Turbo next to PenPal's program (found there by itself); party's model as its own folder to add or leave
+          cp -r dist/addons/turbo pkg/PenPal/turbo
+          cp -r dist/addons/party pkg/party-model
+          tar -C pkg -czf "dist/PenPal-${{ steps.v.outputs.version }}-Linux.tar.gz" .
+      - name: Linux – install like a colleague and try it (system Python, self-test with GTK + WebKit)
+        if: matrix.kind == 'linux'
+        timeout-minutes: 20
+        run: |
+          mkdir -p "$RUNNER_TEMP/try" && tar -C "$RUNNER_TEMP/try" -xzf dist/PenPal-*-Linux.tar.gz
+          # at a terminal, as a colleague: yes to the Turbo, yes to the party model
+          printf 'j\nj\n' | PENPAL_PYTHON=/usr/bin/python3 script -qec "'$RUNNER_TEMP/try/install.sh' '$RUNNER_TEMP/penpal-app'" /dev/null
+          python tools/try_package.py "$RUNNER_TEMP/penpal-app/PenPal"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PenPal-${{ matrix.kind }}
+          path: |
+            dist/PenPal-Setup-*.exe
+            dist/PenPal-*-macOS.dmg
+            dist/PenPal-*-Linux.tar.gz
+          if-no-files-found: error
+          retention-days: 1   # only to hand over – kept as a (pre-)release below
+  # a build by hand: pre-release 'build-<date>-<run>', the newest 5 stay, Turbo builds 3 (#36); v-tags are never deleted; a version tag v…: a real release
+  prerelease:
+    if: ${{ !startsWith(github.ref, 'refs/tags/v') && inputs.only == 'all' }}   # and only when all three passed
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Pre-release with the three packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls out/*
+          tag="build-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          gh release create "$tag" out/* -R "${{ github.repository }}" --prerelease --target "${{ github.sha }}" \
+            --title "PenPal-Pakete $(date -u +%Y-%m-%d) (Lauf ${{ github.run_number }})" \
+            --notes "Gebaut aus ${{ github.sha }} (Branch ${{ github.ref_name }}). Es bleiben immer die neuesten 5."
+      - name: Keep only the newest 5 builds (older ones go when a new one comes – never by date)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release list -R "${{ github.repository }}" -L 100 --json tagName,createdAt \
+            -q '[.[] | select(.tagName | startswith("build-"))] | sort_by(.createdAt) | reverse | .[5:] | .[].tagName' |
+          while read -r tag; do gh release delete "$tag" -R "${{ github.repository }}" --yes --cleanup-tag; done
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: out/*

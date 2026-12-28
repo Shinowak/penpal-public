@@ -1,0 +1,124 @@
+{
+ "source": {
+  "en": "https://www.eursc.eu/Syllabuses/2018-12-D-6-en-2.pdf",
+  "de": "https://www.eursc.eu/Syllabuses/2018-12-D-6-de-2.pdf"
+ },
+ "title": {
+  "en": "Integrated Science Syllabus S1–S3, 2018-12-D-6, attainment descriptors 5.1",
+  "de": "Lehrplan Integrierte Naturwissenschaften S1–S3, 2018-12-D-6, Leistungsdeskriptoren 5.1 (deutsche Fassung: ein Text je Note, hier nach Kriterien geordnet)"
+ },
+ "descriptors": {
+  "en": {
+   "1": {
+    "FX": "Shows very little recall of basic scientific knowledge. Has difficulty drawing and describing simple graphs without assistance.",
+    "F": "Shows little recall of basic scientific knowledge. Has difficulty drawing and describing simple graphs.",
+    "E": "Recalls basic scientific knowledge (names, facts and definitions) correctly. Is able to draw and describe simple graphs.",
+    "D": "Shows satisfactory understanding of scientific knowledge but has difficulties applying it.Is able to draw, describe and read simple graphs.",
+    "C": "Can use scientific knowledge to analyse familiar problems. Is able to draw, describe and analyse simple graphs.",
+    "B": "Can use scientific knowledge to ana\u0002lyse unfamiliar problems. Is able to draw, describe and analyse different kinds of graphs.",
+    "A": "Is capable of critical analysis and use of scientific knowledge and vocabulary. Excellent graphing skills."
+   },
+   "2": {
+    "FX": "Rarely follows the procedure or completes written work for investigations.",
+    "F": "Rarely completes investigations. Written reports insufficient.",
+    "E": "Follows a procedure for an investigation and writes a basic lab report by completing given work sheets.",
+    "D": "Follows the procedure for an investigation and writes a basic lab report following guidelines.",
+    "C": "Follows the procedure for an investigation and writes a detailed report following guidelines.",
+    "B": "Can plan an investigation with assistance and write a detailed and structured report.",
+    "A": "Can plan an investi\u0002gation, selecting appropriate materials, equipment, and techniques. Can plan and write a detailed and structured report."
+   },
+   "3": {
+    "FX": "Has made no progress in developing new manipulation skills and generally pays no attention to safety.",
+    "F": "Insufficient progress in developing new manipulation skills and insufficient attention to safety concerns.",
+    "E": "Sufficient progress in developing new manipulation skills pays attention to safety concerns.",
+    "D": "Satisfactory progress in developing new manipulation skills pays attention to safety concerns.",
+    "C": "Good progress in developing new manipulation skills and pays attention to safety concerns.",
+    "B": "Very good progress in developing new manipulation skills and is very aware of safety concerns.",
+    "A": "Has developed ex\u0002cellent manipulation skills and consider\u0002able attention to safety concerns."
+   },
+   "4": {
+    "FX": "Unable to find, or to assess the reliability of, information on scientific subjects, onor offline. Unable to use appropriate software for science tasks even with assistance.",
+    "F": "Generally unable to find, or to assess the reliability of, information on scientific subjects, onand offline. Has great difficulties using appropriate software for science tasks even with assistance.",
+    "E": "Can retrieve information on scientific subjects when directed to reliable sources, on\u0002and offline. Can follow structured instructions to use appropriate software for science tasks.",
+    "D": "With aid, can find, and assess the reliability of, information on scientific subjects, onand offline. Can use appropriate software for science tasks given structured assistance.",
+    "C": "Can often independently find, and assess the reliability of, information on scientific subjects, onand offline. Can use appropriate software for science tasks with assistance.",
+    "B": "Can usually independently find, and assess the reliability of, information on scientific subjects, onand offline. Can use appropriate software for science tasks with some assistance.",
+    "A": "Can consistently independently find, and assess the reliability of, information on scientific subjects, onand offline. Can independently use appropriate software for science tasks."
+   },
+   "5": {
+    "FX": "Has very poor communication and presentation skills.",
+    "F": "Generally produces descriptions that are insufficient or incomplete with a poor use of scientific vocabulary. Lacks acceptable presentation skills.",
+    "E": "Uses basic scientific vocabulary, but descriptions may lack structure or clarity. Demonstrates satisfactory presentation skills",
+    "D": "Uses basic scientific vocabulary, and descriptions show some structure. Demonstrates satisfactory presentation skills.",
+    "C": "Communicates clearly most of the time using scientific vocabulary correctly. Demonstrates good presentation skills.",
+    "B": "Communicates clearly using scientific vocabulary correctly. Demonstrates very good presentation skills.",
+    "A": "Communicates clearly using scientific vocabulary correctly. Demonstrates excellent presentation skills."
+   },
+   "6": {
+    "FX": "Does not work in a team.",
+    "F": "Needs assistance when working in a team.",
+    "E": "Participates in teamwork.",
+    "D": "Works satisfactorily in a team.",
+    "C": "Works well in a team.",
+    "B": "Works constructively in a team.",
+    "A": "Works constructively as a team member, shows initiative, and can act as a team leader."
+   }
+  },
+  "de": {
+   "1": {
+    "A": "Der Schüler/die Schülerin ist fähig zu kritischer Analyse unter Gebrauch der Fachsprache. Er/Sie verfügt über hervorragende Fähigkeiten im Umgang mit graphischen Darstellungen.",
+    "B": "Der Schüler/die Schülerin setzt das Fachwissen zur Analyse unbekannter Sachverhalte ein. Er/Sie besitzt die Fähigkeit verschiedenartige graphische Darstellungen anzufertigen, zu beschreiben und zu analysieren.",
+    "C": "Der Schüler/die Schülerin setzt das Fachwissen zur Analyse bekannter Sachverhalte ein. Er/Sie besitzt die Fähigkeit einfache graphische Darstellungen anzufertigen, zu beschreiben und zu analysieren.",
+    "D": "Der Schüler/die Schülerin verfügt über einen zufriedenstellenden Umgang mit dem Fachwissen, zeigt jedoch Schwächen in dessen Anwendung. Er/Sie besitzt die Fähigkeit einfache graphische Darstellungen anzufertigen, zu beschreiben und in Ansätzen zu analysieren.",
+    "E": "Der Schüler/die Schülerin gibt das Basiswissen (Bezeichnungen, Fakten und Definitionen) korrekt wieder. Er/Sie besitzt die Fähigkeit einfache graphische Darstellungen anzufertigen und zu beschreiben.",
+    "F": "Der Schüler/die Schülerin gibt das Basiswissen nur teilweise wieder. Er/Sie hat Schwierigkeiten beim Zeichnen und Beschreiben einfacher graphischer Darstellungen.",
+    "FX": "Der Schüler/die Schülerin gibt das Basiswissen nur in Ansätzen wieder. Er/Sie hat trotz Unterstützung Schwierigkeiten beim Zeichnen und Beschreiben einfacher graphischer Darstellungen."
+   },
+   "2": {
+    "A": "Er/Sie ist fähig aus vorgegebenen Materialien Experimente eigenständig zu planen, durchzuführen und ausführliche und strukturierte Protokolle anzufertigen.",
+    "B": "Er/Sie ist fähig weitgehend eigenständig Experimente zu planen, durchzuführen und ausführliche strukturierte Protokolle anzufertigen.",
+    "C": "Er/Sie ist fähig nach Anleitung Experimente durchzuführen und ausführliche Protokolle mit Hilfe strukturierender Vorgaben anzufertigen.",
+    "D": "Er/Sie ist fähig nach Anleitung Experimente durchzuführen und einfache Protokolle mit Hilfe strukturierender Vorgaben anzufertigen.",
+    "E": "Er/Sie ist fähig nach Anleitung Experimente durchzuführen und einfache Protokolle mit Hilfe von vorstrukturierenden Arbeitsblättern anzufertigen.",
+    "F": "Er/Sie erfüllt selten die an ihn gestellten Anforderungen in Durchführung oder Protokollieren von Experimenten.",
+    "FX": "Er/Sie erfüllt kaum die an ihn gestellten Anforderungen in Durchführung oder Protokollieren von Experimenten."
+   },
+   "3": {
+    "A": "Er/Sie hat hervorragende experimentelle Fähigkeiten erworben und zeigt ein bemerkenswertes Sicherheitsbewusstsein.",
+    "B": "Er/Sie hat die neuen experimentellen Fähigkeiten erfolgreich erworben und zeigt umsichtiges Sicherheitsdenken.",
+    "C": "Er/Sie hat die neuen experimentellen Fähigkeiten weitgehend erworben und zeigt umsichtiges Sicherheitsdenken.",
+    "D": "Er/Sie hat die neuen experimentellen Fähigkeiten in einem zufriedenstellenden Maß erworben und zeigt umsichtiges Sicherheitsdenken.",
+    "E": "Er/Sie hat die neuen experimentellen Fähigkeiten in einem ausreichenden Maß erworben und zeigt umsichtiges Sicherheitsdenken.",
+    "F": "Er/Sie hat die neuen experimentellen Fähigkeiten in einem unzureichendenden Maß erworben und zeigt unzureichendes Sicherheitsdenken.",
+    "FX": "Er/Sie hat die neuen experimentellen Fähigkeiten nicht erworben und zeigt nur selten Sicherheitsdenken."
+   },
+   "4": {
+    "A": "Kann jederzeit selbstständig Informationen zu wissenschaftlichen Themen online und offline finden und bewerten. Kann selbstständig geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen nutzen.",
+    "B": "Kann meistens selbstständig Informationen zu wissenschaftlichen Themen finden online und offline finden und die Vertraubarkeit der Quellen prüfen. Kann geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen mit gelegentlicher Unterstützung benutzen.",
+    "C": "Kann oft selbstständig Informationen zu wissenschaftlichen Themen finden online und offline finden und die Vertraubarkeit der Quellen prüfen. Kann geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen mit Unterstützung benutzen.",
+    "D": "Kann mit Hilfestellung selbstständig Informationen zu wissenschaftlichen Themen finden online und offline finden und die Vertraubarkeit der Quellen prüfen. Kann geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen mithilfe vorstrukturierter Anleitungen benutzen.",
+    "E": "Kann Informationen zu wissenschaftlichen Themen online und offline finden, wenn die Quellen zur Verfügung gestellt werden. Kann vorstrukturierte Anleitungen nachvollziehen, um geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen zu nutzen.",
+    "F": "Ist größtenteils unfähig selbstständig Informationen zu wissenschaftlichen Themen finden online und offline finden und die Vertraubarkeit der Quellen zu prüfen. Hat große Schwierigkeiten auch mit Hilfe des Lehrers geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen zu nutzen.",
+    "FX": "Ist unfähig selbstständig Informationen zu wissenschaftlichen Themen finden online und offline finden und die Vertraubarkeit der Quellen zu prüfen Ist nicht fähig auch mit Hilfe des Lehrers geeignete Software zur Bearbeitung naturwissenschaftlicher Fragestellungen zu nutzen."
+   },
+   "5": {
+    "A": "Er/Sie kommuniziert klar und eindeutig unter korrekter Verwendung der Fachsprache. Er/Sie verfügt über hervorragende Präsentationsfähigkeiten.",
+    "B": "Er/Sie kommuniziert klar und eindeutig unter korrekter Verwendung der Fachsprache. Er/Sie verfügt über sehr gute Präsentationsfähigkeiten.",
+    "C": "Er/Sie kommuniziert meist klar und verständlich unter korrekter Verwendung der Fachsprache. Er/Sie verfügt über gute Präsentationsfähigkeiten.",
+    "D": "Er/Sie benutzt das grundlegende Fachvokabular, die Ausführungen sind teilweise strukturiert. Er/Sie verfügt über zufriedenstellende Präsentationsfähigkeiten.",
+    "E": "Er/Sie benutzt das grundlegende Fachvokabular, die Ausführungen zeigen Schwächen in Struktur und Klarheit. Er/Sie verfügt über zufriedenstellende Präsentationsfähigkeiten.",
+    "F": "Er/Sie zeigt im Allgemeinen in den Ausführungen nur unzureichenden oder unvollständigen Gebrauch des Fachvokabulars. Er/Sie hat Schwächen in den Präsentationsfähigkeiten.",
+    "FX": "Er/Sie hat sehr schwache Kommunikationsund Präsentationsfähigkeiten."
+   },
+   "6": {
+    "A": "Er/Sie arbeitet konstruktiv im Team und zeigt Eigeninitiative - einem Teamleiter gleich.",
+    "B": "Er/Sie arbeitet im Team ergebnisorientiert.",
+    "C": "Er/Sie unterstützt Teamarbeit gut.",
+    "D": "Er/Sie unterstützt Teamarbeit.",
+    "E": "Er/Sie nimmt an Teamarbeit teil.",
+    "F": "Er/Sie muss zur Teamarbeit angehalten werden.",
+    "FX": "Er/Sie ist nicht teamfähig."
+   }
+  }
+ }
+}

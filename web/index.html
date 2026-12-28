@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PenPal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="dropSink" hidden></div>
+<div id="dropBadge" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="tb-left">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 7.5l3 3"/><path d="M4 20h7"/></svg>
+      PenPal <span class="tag" data-t="tagline"></span>
+    </div>
+    <!-- system load: processor, memory, graphics card – and how much of it the AI holds -->
+    <button class="pill load hidden" id="loadPill" aria-haspopup="dialog"><span class="lm" id="lmCpu"><i></i></span><span class="lm" id="lmRam"><i></i></span><span class="lm hidden" id="lmGpu"><i></i></span><span id="loadLab"></span></button>
+  </div>
+  <!-- in the middle of the window: how the AI and the other parts stand, one click to "What is running" -->
+  <button class="pill aisw" id="aiSwitch" aria-haspopup="dialog"><span class="swdot" id="aiSwitchDot"></span><span id="aiSwitchLab"></span></button>
+  <div class="tb-right">
+    <button class="pill priv" id="privBtn"></button>
+    <button class="pill" id="localPill" title=""><span class="dot ok"></span><span data-t="pill_local"></span></button>
+    <select id="langSel" aria-label="Language"></select>
+    <div class="menu" id="helpWrap"><button class="btn sm ghost explainbtn" id="explainBtn" aria-haspopup="menu"></button><div class="menulist" id="helpList" role="menu"></div></div>
+    <button class="btn iconbtn" id="bellBtn" aria-haspopup="dialog"></button>
+    <button class="btn iconbtn" id="keysBtn" aria-label="Keyboard shortcuts"></button>
+    <button class="btn iconbtn" id="themeBtn" aria-label="Theme"></button>
+    <button class="btn iconbtn" id="aboutBtn" aria-label="About"></button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="sidebar hidden" id="sidebar">
+    <div class="sb-top"><div class="sb-ctl"><button class="nav" id="sideArrow" aria-controls="sidebar"></button><button class="btn iconbtn" id="sidePin"></button></div><button class="nav" id="homeNav"></button></div>
+    <div class="sb-head"><h4 data-t="nav_classes"></h4><button class="btn iconbtn" id="newClassBtn" aria-label="New class"></button></div>
+    <div class="sb-list" id="classList"></div>
+    <div class="sb-head sb-sep"><h4 data-t="nav_photos"></h4><button class="btn iconbtn" id="quickBtn" aria-label="Quick scan"></button></div>
+    <div class="sb-photos" id="photoNav"></div>
+    <div class="sb-foot"><button class="nav" id="learnBtn"></button><button class="nav" id="libBtn"></button><button class="nav" id="tfBtn"></button><button class="nav" id="settingsNav"></button></div>
+  </aside>
+  <main id="main"></main>
+</div>
+
+<footer class="activity hidden" id="activity">
+  <span class="spin" id="actSpin"></span>
+  <div class="msg">
+    <div class="row between"><span><span id="actMsg"></span> <span class="hint hidden" id="actWhy" tabindex="0">?</span></span><span class="small muted" id="actEta"></span></div>
+    <div class="what" id="actWhat"></div>
+    <div class="what ai-model" id="actModel"></div>
+    <div class="what call" id="actCall"></div>
+    <div class="live" id="actLive"></div>
+    <div class="live" id="actTail"></div>
+    <div class="bar" id="actBar"><i></i></div>
+    <div class="fastlane hidden" id="actFast"><span class="small" id="actFastMsg"></span><span class="small muted" id="actFastEta"></span><div class="bar" id="actFastBar"><i></i></div></div>
+    <details class="jobq hidden" id="actQueue"></details>
+    <div class="pausedbox hidden" id="actPaused"></div>
+  </div>
+  <button class="btn sm ghost" id="actTrace"></button>
+  <button class="btn iconbtn" id="actFold"></button>
+  <button class="btn iconbtn" id="actDock"></button>
+  <button class="btn sm hidden" id="actPause"></button>
+  <button class="btn sm" id="actStop"></button>
+</footer>
+
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script src="i18n.js"></script>
+<script src="i18n-app.js"></script>
+<script src="i18n-hints.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

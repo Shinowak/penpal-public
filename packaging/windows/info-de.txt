@@ -1,0 +1,57 @@
+Was PenPal dir bringt
+=====================
+
+Korrigieren ist anspruchsvolle Arbeit. PenPal übernimmt die mechanischen Schritte, damit
+deine Zeit in das geht, was nur du kannst: beurteilen und rückmelden. Es ersetzt keine
+Korrekturzeit durch Formularzeit – du nutzt, was du ohnehin hast.
+
+• Seiten sortieren und Handschrift lesen: Fotos genügen, PenPal ordnet zu und liest.
+  Du prüfst nur die Stellen, die es dir als unsicher vorlegt.
+• Jede Schrift auf dem schnellsten Weg: Getippte Arbeiten (Word, Text, PDF) übernimmt PenPal
+  direkt, gedruckte Texte auf Scans und Fotos (Arbeitsblätter, Erwartungshorizonte, Lehrpläne,
+  Klassenlisten) liest die in Windows eingebaute Texterkennung in Sekunden. Für Handschrift
+  und Diagramme bleibt die KI zuständig.
+• Bewerten mit Vorarbeit: Jede Erwartung deines Erwartungshorizonts ist vorgeprüft und
+  mit einem Zitat belegt. Deine Einschätzung kommt zuerst, die Note legst immer du fest.
+• Rückmeldebögen als Entwurf: je Schüler:in individuell, in deiner Vorlage und deinem Ton.
+• Fair und nachvollziehbar: gleicher Maßstab für alle, anonym möglich, Einheitlichkeits-Check.
+• Erkenntnisse für den Unterricht: Notenspiegel, häufige Fehler, verfehlte Erwartungen.
+• Lernt deinen Maßstab: aus deinen Korrekturen werden Regeln für die nächsten Arbeiten.
+
+Mehr zu jedem Punkt zeigt PenPal während der Einrichtung.
+
+
+Was jetzt installiert wird
+==========================
+
+PenPal – dein Korrektur-Assistent für Handschrift. Alles läuft auf diesem Computer.
+
+• Installiert wird nur das Programm PenPal (für dich allein, ohne Administratorrechte).
+• Beim ersten Start richtet PenPal die KI ein und erklärt dabei jeden Schritt: den KI-Motor
+  (zur Wahl stehen Ollama, Magnitude und, experimentell, Strata) und ein Sprachmodell,
+  passend zu diesem Rechner. Dafür wird einmal etwas aus dem
+  Internet geladen; später auf Wunsch Lehrpläne, dazu Versions- und Verbindungsprüfungen –
+  nie mit Schülerdaten. Danach funktioniert das Bewerten auch ohne Internet.
+• Deine Klassen, Fotos und Bewertungen bleiben auf diesem Computer (Ordner „Dokumente\PenPal“).
+  Nichts wird in eine Cloud geschickt.
+• Beim Deinstallieren bleiben deine Daten erhalten – löschen kannst du sie selbst.
+
+Open Source
+-----------
+PenPal steht unter der EUPL-1.2 (Europäische Open-Source-Lizenz). Enthaltene Bausteine:
+Python (PSF), pywebview (BSD-3-Clause), python-docx (MIT), openpyxl (MIT), xlrd (BSD-3-Clause),
+pypdfium2 (Apache-2.0/BSD-3-Clause), Pillow (MIT-CMU), pillow-heif (BSD-3-Clause),
+NumPy (BSD-3-Clause), cryptography (Apache-2.0/BSD-3-Clause), pywinrt für die
+Windows-Texterkennung (MIT), Schrift Inter (SIL OFL 1.1).
+Später geladen: Ollama (MIT), Magnitude (Apache-2.0) oder Strata (MIT) und ein offenes KI-Modell (z. B. Qwen, Apache-2.0).
+
+Rechtliches in Kürze
+--------------------
+PenPal macht Vorschläge – die Bewertung trifft immer die Lehrkraft. Für die Schülerdaten ist
+die Schule verantwortlich (DSGVO bzw. Datenschutzregeln der Europäischen Schulen). Kläre vor dem
+ersten Einsatz mit Schulleitung bzw. Datenschutzbeauftragter, ob du Schülerdaten auf diesem
+Gerät verarbeiten darfst. EU-KI-Verordnung: PenPal ist als vorbereitendes Werkzeug gebaut; ob
+die Ausnahme für vorbereitende Aufgaben greift, ist rechtlich noch nicht abschließend geklärt.
+Mehr dazu in PenPal unter „Über PenPal“ → „Datenschutz“ und auf den Karten der Einrichtung.
+
+Gebaut von Maik Nowak zusammen mit Claude (Anthropic).

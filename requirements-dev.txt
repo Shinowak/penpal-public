@@ -1,0 +1,6 @@
+# Only for development and the automatic checks on GitHub – not needed to run PenPal.
+-r requirements.txt
+pytest==9.2.0
+coverage==7.17.5       # which code the tests reach: coverage run -m pytest, coverage report
+ruff==0.17.4
+pyinstaller==6.16.0    # packaged apps (Windows, macOS, Linux) – GPL-2.0 with exception (the apps themselves stay EUPL)

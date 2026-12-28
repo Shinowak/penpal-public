@@ -1,0 +1,88 @@
+{
+ "source": {
+  "en": "https://www.eursc.eu/Syllabuses/2017-04-D-1-en-2.pdf",
+  "de": "https://www.eursc.eu/Syllabuses/2017-04-D-1-de-2.pdf"
+ },
+ "title": {
+  "en": "Syllabus for Human Sciences – Secondary cycle (S1–S3), 2017-04-D-1, attainment descriptors 5.1",
+  "de": "Lehrplan Humanwissenschaften – Sekundarstufe (S1–S3), 2017-04-D-1, Leistungsdeskriptoren 5.1"
+ },
+ "descriptors": {
+  "de": {
+   "1": {
+    "A": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten auf exzellente Art und Weise demonstriert. Der Umgang mit historischem und geografischem Wissen ist qualitativ und quantitativ elaboriert. Das Wissen zum Thema ist korrekt und angemessen. Um die Note 10 zu erreichen, muss die Leistung nicht fehlerlos sein.",
+    "B": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten auf sehr gute Art und Weise demonstriert. Der Umgang mit historischem und geografischem Wissen ist qualitativ und quantitativ sehr gut. Das Wissen zum Thema ist korrekt und angemessen.",
+    "C": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten auf gute Art und Weise demonstriert. Der Umgang mit historischem und geografischem Wissen ist qualitativ und quantitativ gut. Das Wissen zum Thema ist größtenteils korrekt und angemessen.",
+    "D": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten auf befriedigende Art und Weise demonstriert. Der Umgang mit historischem und geografischem Wissen ist qualitativ und quantitativ befriedigend. Das Wissen zum Thema ist nicht durchgehend korrekt und angemessen.",
+    "E": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten grundlegend demonstriert. Der Umgang mit historischem und geografischem Wissen ist qualitativ und /oder quantitativ ausreichend. Das Wissen zum Thema ist selten korrekt und angemessen.",
+    "F": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten wenig demonstriert. Der Umgang mit historischem und geografischem Wissen offenbart massive Fehler/ Lücken. Das Wissen zum Thema kann kaum demonstriert werden.",
+    "FX": "Wissen und Verstehen werden im Zusammenhang mit historischen Kontexten und geografischen Konzepten kaum/ gar nicht demonstriert. Der Umgang mit historischem und geografischem Wissen offenbart massive Fehler/ Lücken. Das Wissen zum Thema kann nicht demonstriert werden."
+   },
+   "2": {
+    "A": "Analytische Fertigkeiten werden auf exzellente Art und Weise demonstriert, sehr präzise angewandt sowie sicher zur Klärung von Fragen und Problemen genutzt.",
+    "B": "Analytische Fertigkeiten werden auf sehr gute Art und Weise demonstriert, sehr präzise angewandt sowie effektiv zur Klärung von Fragen und Problemen genutzt.",
+    "C": "Analytische Fertigkeiten werden auf gute Art und Weise demonstriert, präzise angewandt sowie nachvollziehbar zur Klärung von Fragen und Problemen genutzt.",
+    "D": "Analytische Fertigkeiten zufriedenstellend demonstriert und in Teilen angemessen angewandt. Sie werden zur Klärung von Fragen und Problemen genutzt, führen jedoch zu oberflächlichen Ergebnissen.",
+    "E": "Gewisse analytische Fertigkeiten werden ausreichend demonstriert und angewandt. Analytische Fertigkeiten werden vereinzelt zur Klärung von Fragen und Problemen genutzt, führen jedoch zu schwachen Ergebnissen.",
+    "F": "Analytische Fertigkeiten werden weder deutlich noch zufriedenstellend zur Klärung von Fragen und Problemen angewandt. Antworten enthalten Fehler und Lücken.",
+    "FX": "Es werden keine analytischen Fertigkeiten demonstriert oder genutzt."
+   },
+   "3": {
+    "A": "Es werden exzellente Auswertungs- und Diskussionsfertigkeiten demonstriert sowie die Fähigkeit, sich mit Hilfe dieser Kompetenzen eine fundierte Meinung zu bilden. Verknüpfungen werden erfolgreich identifiziert und Vergleiche in exzellenter Form angestellt.",
+    "B": "Es werden sehr gute Auswertungs- und Diskussionsfertigkeiten demonstriert sowie die Fähigkeit, sich mit Hilfe dieser Kompetenzen eine fundierte Meinung zu bilden. Verknüpfungen werden erfolgreich identifiziert und sehr gute Vergleiche angestellt.",
+    "C": "Es werden gute Auswertungs- und Diskussionsfertigkeiten demonstriert sowie die Fähigkeit, sich mit Hilfe dieser Kompetenzen eine weitgehend fundierte Meinung zu bilden. Verknüpfungen werden meist identifiziert und gute Vergleiche angestellt.",
+    "D": "Es werden befriedigende Auswertungsfertigkeiten demonstriert, in Teilen Verknüpfungen her- oder Vergleiche angestellt.",
+    "E": "Es werden ausreichende Auswertungsfertigkeiten demonstriert, allerdings keine Verknüpfungen her- oder Vergleiche angestellt.",
+    "F": "Es werden weder Auswertungsfertigkeiten bezüglich der Fragestellung demonstriert noch Verknüpfungen her- oder Vergleiche angestellt.",
+    "FX": "Es wird kein Ansatz zur Auswertung der Fragestellung deutlich. Die Schlüsselfrage wird nicht beantwortet."
+   },
+   "4": {
+    "A": "Es werden exzellente Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist vorbildlich. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens sind umfassend. Relevante Schlüsselkompetenzen werden im Verhalten überaus deutlich.",
+    "B": "Es werden sehr gute Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist sehr gut. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens sind ausgeprägt. Relevante Schlüsselkompetenzen werden im Verhalten sehr deutlich.",
+    "C": "Es werden gute Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist gut. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens sind gut erkennbar. Relevante Schlüsselkompetenzen werden im Verhalten deutlich.",
+    "D": "Es werden befriedigende Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist befriedigend. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens sind teilweise erkennbar. Relevante Schlüsselkompetenzen werden im Verhalten in Teilen deutlich.",
+    "E": "Es werden ausreichende Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist ausreichend. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens wenig ausgeprägt. Relevante Schlüsselkompetenzen werden im Verhalten grundlegend deutlich.",
+    "F": "Es werden kaum Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist mangelhaft. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens kaum ausgeprägt. Relevante Schlüsselkompetenzen werden im Verhalten kaum deutlich.",
+    "FX": "Es werden keine Kompetenzen im Bereich der Kommunikation und Selbstorganisation demonstriert. Das Arbeitsverhalten ist ungenügend. Initiative, Autonomie und Verantwortlichkeit im Bereich des persönlichen Lernens nicht erkennbar. Relevante Schlüsselkompetenzen werden im Verhalten nicht deutlich."
+   }
+  },
+  "en": {
+   "1": {
+    "A": "The student demonstrates an excellent use of knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge is deep in terms of relevant quality and quantity. Knowledge is accurate, appropriate in relation to the topic. To achieve a 10, the performance doesn’t need to be flawless.",
+    "B": "The student demonstrates a very good use of knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge is very good in terms of relevant quality and quantity. Knowledge is accurate, appropriate in relation to the topic.",
+    "C": "The student demonstrates a good use of knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge is good in terms of relevant quality and quantity. Knowledge is mostly accurate, appropriate in relation to the topic.",
+    "D": "The student demonstrates a satisfactory use of knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge is satisfactory in terms of relevant quality and quantity. Knowledge is not always accurate, appropriate in relation to the topic.",
+    "E": "The student demonstrates a basic use of knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge is sufficient in terms of relevant quality and/or quantity. Knowledge is rarely accurate, appropriate in relation to the topic.",
+    "F": "The student demonstrates little knowledge and understanding in relation to Historical context and Geographical concepts. The use of Historical and Geographical knowledge contains major errors / omissions. The student finds it difficult to demonstrate knowledge in relation to the topic.",
+    "FX": "The student demonstrates poor/no knowledge and understanding of Historical context and Geographical concepts with major errors / omissions. The student is not able to demonstrate knowledge in relation to the topic."
+   },
+   "2": {
+    "A": "The student demonstrates excellent analytical skills and applies them very accurately. Confidently applies analytical skills when seeking explanations.",
+    "B": "The student demonstrates very good analytical skills and applies them accurately. Effectively applies analytical skills when seeking explanations.",
+    "C": "The student demonstrates good analytical skills and applies them reasonably accurately. Effectively applies analytical skills when seeking explanations.",
+    "D": "The student demonstrates satisfactory analytical skills and applies them reasonably accurately. Applies analytical skills when seeking explanations, but responses may be superficial.",
+    "E": "The student demonstrates some sufficient analytical skills and applies them to a minimal acceptable standard. Partially applies analytical skills when seeking explanations, but responses may be weak.",
+    "F": "The student demonstrates no analytical skills. Responses have errors and emissions.",
+    "FX": "The student demonstrates no analytical skills and is unable to answer questions."
+   },
+   "3": {
+    "A": "The student demonstrates excellent evaluation and has the ability to discuss and form an opinion. The student effectively identifies links and is able to make excellent comparisons.",
+    "B": "The student demonstrates very good evaluation and has the ability to discuss and form an opinion. The student effectively identifies links and is able to make very good comparisons.",
+    "C": "The student demonstrates good evaluation and shows some ability to discuss and form an opinion. The student might identify links and is able to make good comparisons.",
+    "D": "The student demonstrates satisfactory evaluation. The student may identify some links or make satisfactory comparisons.",
+    "E": "The student demonstrates sufficient evaluation. The student fails to make links or comparisons.",
+    "F": "The student has not been able to evaluate the questions. The student fails to make links or comparisons.",
+    "FX": "The student has not attempted to evaluate the questions. The key question has not been answered."
+   },
+   "4": {
+    "A": "The student demonstrates excellent communication, organisational skills and has an exemplary attitude and behaviour. The student shows excellent initiative, autonomy and responsibility for their personal learning. The student is able to demonstrate the relevant key competences.",
+    "B": "The student demonstrates very good communication, organisational skills and has a very good attitude and behaviour. The student shows very good initiative, autonomy and responsibility for their personal learning. The student is able to demonstrate most of the relevant key competences.",
+    "C": "The student demonstrates good skills in at least two of the following; communication, organisation and attitude. The student shows good initiative, autonomy and responsibility for their personal learning. The student is able to demonstrate most of the relevant key competences.",
+    "D": "The student demonstrates satisfactory skills in at least two of the following; communication, organisation and attitude. The student shows some initiative, autonomy and responsibility for their personal learning. The student is able to demonstrate some of the relevant key competences.",
+    "E": "The student demonstrates sufficient skills in at least one of the following, communication, organisation and attitude. The student shows limited initiative, autonomy and responsibility for their personal learning. The student is able to demonstrate few of the relevant key competences.",
+    "F": "The student has not demonstrated sufficient skills in regards to communication, organisation and attitude. The student shows no initiative, autonomy and responsibility for their personal learning. The student isn’t able to demonstrate any of the relevant key competences.",
+    "FX": "The student has not demonstrated any skills in regards to communication, organisation and attitude. The student shows no initiative, autonomy and responsibility for their personal learning. The student isn’t able to demonstrate any of the relevant key competences."
+   }
+  }
+ }
+}

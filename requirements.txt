@@ -1,0 +1,21 @@
+# Libraries PenPal needs (installed into .venv; the packaged apps bundle them).
+# Licences are listed for the installer's transparency page.
+pywebview==6.2.1        # window around the HTML interface – BSD-3-Clause
+python-docx==1.2.0      # Word feedback sheets – MIT
+openpyxl==3.1.5         # Excel overview, .xlsx class lists – MIT
+xlrd==2.0.2             # old Excel class lists (.xls, e.g. school-administration exports) – BSD-3-Clause
+pypdfium2==5.14.0       # reading PDFs (curricula, scans) – Apache-2.0 / BSD-3-Clause
+Pillow                  # photos – MIT-CMU (HPND)
+pillow-heif==1.8.1      # iPhone photos (.heic) – BSD-3-Clause
+qrcode                  # QR code to practice material on the feedback sheet – BSD-3-Clause
+numpy                   # image checks (sharpness, handwriting features) – BSD-3-Clause
+cryptography            # encryption at rest, password-protected backups – Apache-2.0 / BSD-3-Clause
+pyobjc-framework-Vision; sys_platform == "darwin"  # Mac only: Apple's text recognition (Vision) – MIT
+# Windows only: the text recognition built into Windows (Windows.Media.Ocr) for printed text – MIT
+winrt-runtime; sys_platform == "win32"
+winrt-Windows.Foundation; sys_platform == "win32"
+winrt-Windows.Globalization; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging; sys_platform == "win32"
+winrt-Windows.Media.Ocr; sys_platform == "win32"
+winrt-Windows.Storage; sys_platform == "win32"
+winrt-Windows.Storage.Streams; sys_platform == "win32"

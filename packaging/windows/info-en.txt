@@ -1,0 +1,56 @@
+What PenPal gives you
+=====================
+
+Marking is demanding work. PenPal takes over the mechanical steps so your time goes into
+what only you can do: judging and giving feedback. It does not swap marking time for
+form-filling time – you use what you already have.
+
+• Sorting pages and reading handwriting: photos are enough, PenPal assigns and reads.
+  You only check the spots it shows you as uncertain.
+• Every kind of text the fastest way: typed work (Word, text, PDF) is taken over directly,
+  printed text on scans and photos (worksheets, marking schemes, curricula, class lists) is
+  read in seconds by the text recognition built into Windows. Handwriting and diagrams stay
+  with the AI.
+• Assessing with groundwork: every expectation of your marking scheme is pre-checked and
+  backed by a quote. Your impression comes first, the grade is always set by you.
+• Feedback sheets as a draft: individual for each pupil, in your template and your tone.
+• Fair and traceable: the same standard for all, anonymous if you like, consistency check.
+• Insights for your teaching: grade distribution, frequent errors, missed expectations.
+• Learns your standard: your corrections become rules for the next pieces of work.
+
+PenPal shows more on each point during setup.
+
+
+What will be installed
+======================
+
+PenPal – your marking assistant for handwriting. Everything runs on this computer.
+
+• Only the PenPal program is installed (for you alone, no administrator rights needed).
+• On first start PenPal sets up the AI and explains every step: the AI engine (your choice
+  of Ollama, Magnitude or, experimental, Strata) and a language model that fits this computer. This is downloaded once from the internet; later,
+  if you wish, syllabuses, plus version and connection checks – never with pupils' data.
+  After that, assessing works offline.
+• Your classes, photos and assessments stay on this computer ("Documents\PenPal").
+  Nothing is sent to a cloud.
+• Uninstalling keeps your data – you can delete it yourself.
+
+Open source
+-----------
+PenPal is licensed under the EUPL-1.2 (European open-source licence). Included components:
+Python (PSF), pywebview (BSD-3-Clause), python-docx (MIT), openpyxl (MIT), xlrd (BSD-3-Clause),
+pypdfium2 (Apache-2.0/BSD-3-Clause), Pillow (MIT-CMU), pillow-heif (BSD-3-Clause),
+NumPy (BSD-3-Clause), cryptography (Apache-2.0/BSD-3-Clause), pywinrt for the Windows
+text recognition (MIT), Inter font (SIL OFL 1.1).
+Downloaded later: Ollama (MIT), Magnitude (Apache-2.0) or Strata (MIT) and an open AI model (e.g. Qwen, Apache-2.0).
+
+Legal in short
+--------------
+PenPal makes suggestions – the teacher always decides. The school is responsible for the
+pupils' data (GDPR or the European Schools' data protection rules). Before first use, check with
+your school leadership or data protection officer whether you may process pupils' data on this
+device. EU AI Act: PenPal is built as a preparatory tool; whether the exemption for preparatory
+tasks applies has not been settled legally yet.
+More in PenPal under "About PenPal" → "Privacy" and on the cards shown during setup.
+
+Built by Maik Nowak together with Claude (Anthropic).

@@ -1,0 +1,176 @@
+# Handschrift-Turbo – the optional add-on (Kraken), one folder per system. Built by hand (Actions → build-turbo →
+# "Run workflow"): it is large (PyTorch) and changes rarely. The folder goes next to PenPal ("turbo") or anywhere –
+# then it is chosen in the setup / settings.
+# The Grafikkarten-Lernpaket is the same program with PyTorch for a graphics card (CUDA: NVIDIA on Windows and Linux;
+# ROCm: AMD on Linux) – party reads along and learns there. It replaces the processor build in the same place. The
+# runners have no graphics card: here it is tested on the processor; reading and learning on a card are tested by hand.
+name: build-turbo
+on:
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: "Which edition – each costs GitHub minutes (Windows ×2, Mac ×10); 'all' builds the six (#96)"
+        type: choice
+        default: linux
+        options: [linux, windows, macos, windows-nvidia, linux-nvidia, linux-amd, all]
+jobs:
+  plan:   # only the edition chosen (tools/turbo_editions.py holds the six)
+    runs-on: ubuntu-latest
+    outputs:
+      include: ${{ steps.pick.outputs.include }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pick
+        env:
+          EDITION: ${{ inputs.edition }}
+        run: echo "include=$(python3 tools/turbo_editions.py matrix "$EDITION")" >> "$GITHUB_OUTPUT"
+  turbo:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.include) }}
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"   # Windows: read and write text as UTF-8 (Kraken's model list is not plain ASCII)
+    steps:
+      - name: Linux – room for PyTorch (the runner image is nearly full)
+        if: runner.os == 'Linux'
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /opt/microsoft
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # Kraken needs 3.10–3.13
+      - name: Kraken, party, PyTorch (torch ≤ 2.10 for Kraken 7.0; processor build = cpu, saves gigabytes)
+        # party (Apache-2.0, B. Kiessling) pinned to the commit tested on 2026-11-14 (reads with Kraken 7.0.3);
+        # the graphics-card builds take PyTorch from its CUDA / ROCm index (rocm7.0: tested on an RX 6800, 2026-11-14)
+        run: python -m pip install "kraken==7.0.3" "torch==2.10.*" torchvision pyinstaller "party @ git+https://github.com/mittagessen/party@c2589b1" --extra-index-url https://download.pytorch.org/whl/${{ matrix.torch }}
+      - name: Base model (McCATMuS, CC-BY-4.0)
+        shell: bash
+        run: |
+          kraken get 10.5281/zenodo.13788177
+          mkdir -p packaging/turbo/models
+          find ~ -name "McCATMuS_nfd_nofix_V1.mlmodel" -exec cp {} packaging/turbo/models/ \; -quit
+          ls -la packaging/turbo/models
+      - name: Package (PyInstaller, one folder)
+        shell: bash
+        run: |
+          sep=":"; [ "${{ runner.os }}" = Windows ] && sep=";"
+          python -m PyInstaller packaging/turbo/penpal_turbo.py --name penpal-turbo --onedir --console --noconfirm \
+            --add-data "packaging/turbo/models${sep}models" \
+            --collect-all kraken --collect-all htrmopo --collect-data lightning --collect-data lightning_fabric \
+            --copy-metadata kraken --copy-metadata torch --copy-metadata lightning --copy-metadata torchmetrics \
+            --copy-metadata lightning_utilities --copy-metadata htrmopo \
+            --copy-metadata rich --copy-metadata torchvision --copy-metadata numpy \
+            --collect-all party --copy-metadata party --collect-submodules timm --copy-metadata timm
+          # lightning decides by these package records whether a part is there: without "rich" its training
+          # progress (CustomProgress) is missing and every training stops at once (found 2026-11-14)
+          mv dist/penpal-turbo dist/turbo
+      - name: Self-test – start, answer, process a page
+        timeout-minutes: 20   # a hang must not use up hours of build time
+        shell: bash
+        run: |
+          python - <<'EOF'
+          from PIL import Image, ImageDraw
+          im = Image.new("RGB", (1240, 1754), "white")   # a page, as PenPal sends it (#252)
+          for i, text in enumerate(["Klimadiagramm Palermo", "Der Mittelmeerraum hat", "heisse Sommer"]):
+              ImageDraw.Draw(im).text((100, 150 + 120 * i), text, fill="black", font_size=52)
+          im.save("probe.png")
+          EOF
+          ./dist/turbo/${{ matrix.exe }} '{"cmd":"ping"}' '{"cmd":"read","image":"probe.png"}' | tee probe.json
+          # started, answered, processed a page (made-up lines are not always found as lines – real pages are)
+          python -c "import json; r=[json.loads(l) for l in open('probe.json')]; assert r[0]['ok'] and r[1]['ok'], r"
+      - name: Self-test – training starts and finishes (a few made-up lines, five short rounds – the minimum)
+        timeout-minutes: 20   # a hang must not use up hours of build time
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import json
+          from PIL import Image, ImageDraw
+          words = ["Zellkern", "Mitochondrium", "Klimadiagramm", "Niederschlag", "Temperatur", "Zellmembran"]
+          with open("tl.jsonl", "w", encoding="utf-8") as f:
+              for i in range(60):
+                  t = f"{words[i % 6]} {i}"
+                  im = Image.new("RGB", (900, 90), "white")
+                  ImageDraw.Draw(im).text((20, 15), t, fill="black", font_size=48)
+                  im.save(f"tl{i}.png")
+                  f.write(json.dumps({"image": f"{__import__('os').getcwd()}/tl{i}.png", "text": t}) + "\n")
+          EOF
+          D=$(pwd -W 2>/dev/null || pwd)  # Git Bash on Windows: D:/a/… instead of /d/a/…, which the .exe cannot read
+          ./dist/turbo/${{ matrix.exe }} "{\"cmd\":\"train\",\"data\":\"$D/tl.jsonl\",\"out\":\"$D/tlout\",\"epochs\":5}" | tee train.json
+          python -c "import json; r=json.loads(open('train.json').read().strip().splitlines()[-1]); assert r.get('ok'), (r, open('tlout/train.log', encoding='utf-8', errors='replace').read()[-3000:])"
+      - name: party model (Apache-2.0, ~1 GB with the parts it is built from, the same for every system – built once, an optional part of the installer)
+        if: matrix.kind == 'linux'
+        shell: bash
+        run: |
+          python - <<'EOF'
+          import shutil
+          from pathlib import Path
+          from htrmopo import get_model
+          d = get_model("10.5281/zenodo.20642057")   # Pretrained multilingual party base model v4 (2026-06-11)
+          out = Path("dist/party"); out.mkdir(parents=True)
+          shutil.copy(next(Path(d).glob("*.safetensors")), out / "model.safetensors")
+          # the two parts party builds its model from (it would fetch them on first use): shipped, never fetched
+          from huggingface_hub import hf_hub_download
+          for repo, files in (("mittagessen/bytellama-43m-cc", ["config.json", "model.safetensors"]),
+                              ("timm/swin_base_patch4_window7_224.ms_in22k_ft_in1k", ["model.safetensors"])):
+              for f in files:
+                  hf_hub_download(repo_id=repo, filename=f, cache_dir=str(out / "hf"))
+          EOF
+          ls -la dist/party
+          mkdir -p dist/turbo/models/party && cp -r dist/party/. dist/turbo/models/party/   # read without internet: HF_HUB_OFFLINE in the Turbo
+          ./dist/turbo/${{ matrix.exe }} '{"cmd":"ping"}' '{"cmd":"read","image":"probe.png","model":"party"}' | tee party.json
+          python -c "import json; r=[json.loads(l) for l in open('party.json')]; assert r[0]['party'] and r[1]['ok'], r"
+          rm -rf dist/turbo/models/party   # the Turbo itself stays without it – the installer adds it when chosen
+          (cd dist && zip -qry PenPal-party-model.zip party)
+      - uses: actions/upload-artifact@v4
+        if: matrix.kind == 'linux'
+        with:
+          name: PenPal-party-model
+          path: dist/PenPal-party-model.zip
+          if-no-files-found: error
+          retention-days: 1   # only to hand over to 'publish' – the build itself is kept as a pre-release
+      - name: Archive
+        shell: bash
+        run: |
+          cd dist
+          if [ "${{ runner.os }}" = Windows ]; then 7z a -tzip "PenPal-Handschrift-Turbo-${{ matrix.kind }}.zip" turbo >/dev/null
+          else zip -qry "PenPal-Handschrift-Turbo-${{ matrix.kind }}.zip" turbo; fi
+          ls -la *.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PenPal-Handschrift-Turbo-${{ matrix.kind }}
+          path: dist/PenPal-Handschrift-Turbo-*.zip
+          if-no-files-found: error
+          retention-days: 1
+  # kept as a pre-release 'turbo-<date>-<run>': release files do not count against the 500 MB of GitHub Free (#36)
+  publish:
+    needs: [plan, turbo]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}   # also when one system failed: what was built is kept
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Pre-release with every Turbo that was built
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls out/*.zip
+          tag="turbo-$(date -u +%Y-%m-%d)-${{ github.run_number }}"
+          gh release create "$tag" out/*.zip -R "${{ github.repository }}" --prerelease --target "${{ github.sha }}" \
+            --title "Handschrift-Turbo $(date -u +%Y-%m-%d) (Lauf ${{ github.run_number }})" \
+            --notes "Gebaut von build-turbo aus ${{ github.sha }}. Je Fassung bleiben die neuesten 3."
+      - uses: actions/checkout@v4   # tools/turbo_editions.py decides what may go
+        with:
+          path: src
+      - name: Keep the newest 3 builds of each edition (a release goes only when none of its editions needs it – never by date)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${{ github.repository }}/releases?per_page=100" | jq -s 'add' |
+          python3 src/tools/turbo_editions.py drop | jq -r '.[]' |
+          while read -r tag; do gh release delete "$tag" -R "${{ github.repository }}" --yes --cleanup-tag; done

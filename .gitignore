@@ -1,0 +1,24 @@
+# Python environment & caches
+.venv/
+__pycache__/
+*.pyc
+# build output
+build/
+dist/
+*.spec.bak
+# editor / OS
+.DS_Store
+*.swp
+# never commit pupils' data or local settings (they live in ~/Documents/PenPal and the user config dir)
+*.tmp
+tools/ui/report.jsonl
+tools/ui/bridge.log
+tools/ui/.chromium/
+
+# Handschrift-Turbo base model: downloaded during the build, not in the repository
+packaging/turbo/models/
+.coverage
+
+# Handschrift-Turbo and the party model built or unpacked on this computer (next to PenPal, found there)
+/turbo/
+/party/
