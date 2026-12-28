@@ -2970,6 +2970,12 @@ class Api:
         if url.startswith("https://"):
             webbrowser.open(url)
 
+    def about_parts(self) -> dict:
+        """What comes with PenPal, with licences, and the files with the licence texts (#314)."""
+        from . import licences
+        from .__main__ import resource
+        return {"parts": licences.parts(), "texts": licences.files(resource(), readers.turbo_dir())}
+
     def internet_check(self) -> dict:
         try:
             urllib.request.urlopen("https://ollama.com", timeout=3)

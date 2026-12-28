@@ -1,4 +1,9 @@
 """Model recommendation: never a model that failed our test, and realistic speeds."""
+import re
+from pathlib import Path
+
+import pytest
+
 from penpal import catalog
 
 
@@ -81,9 +86,85 @@ def test_magnitude_is_proposed_where_the_model_we_tested_with_it_fits():
 
 
 def test_nothing_is_proposed_where_no_model_runs():
-    advice = catalog.engine_advice(computer("cpu", 0, ram=8))
+    advice = catalog.engine_advice(computer("cpu", 0, ram=4))
     assert [a["model"] for a in advice.values()] == [None, None, None]
     assert not any(a["recommended"] for a in advice.values())
+
+
+# ---- small models for computers with 8 GB (#315)
+@pytest.mark.parametrize("hw", [computer("cpu", 0, ram=8), computer("cpu", 0, ram=7.7), computer("apple", 8, os="mac")])
+def test_a_computer_with_8_gb_gets_a_small_model_and_the_teacher_reads_what_it_cannot_do(hw):
+    p = catalog.plan(hw, "ollama")
+    assert catalog.BY_KEY[p["assess"]]["small"]
+    assert "pl_small" in [r["key"] for r in p["reasons"]["assess"]]
+
+
+@pytest.mark.parametrize("hw", [computer("cpu", 0, ram=16), computer("gpu", 8, ram=16), computer("gpu", 16), computer("apple", 16, os="mac")])
+def test_a_small_model_is_never_proposed_where_a_full_one_runs(hw):
+    p = catalog.plan(hw, "ollama")
+    assert not catalog.BY_KEY[p["assess"]].get("small")
+    assert "pl_small" not in [r["key"] for r in p["reasons"]["assess"]]
+
+
+def test_a_small_graphics_card_gets_the_better_one_of_the_small_models():
+    assert catalog.plan(computer("gpu", 6, ram=16), "ollama")["assess"] == "qwen35-4b-s"
+
+
+def test_a_slow_strong_model_goes_before_a_fast_small_one_when_a_page_stays_within_three_minutes():
+    p = catalog.plan(computer("gpu", 6, ram=64), "ollama")
+    assert not catalog.BY_KEY[p["assess"]].get("small")
+
+
+def test_with_8_gb_the_teacher_can_choose_between_the_small_models_and_the_one_that_leaves_more_memory_is_proposed():
+    hw = computer("cpu", 0, ram=8)
+    runs = {m["key"]: m["need_gb"] for m in catalog.recommend(hw, engine="ollama") if m["fit"] != "no" and m.get("small")}
+    assert set(runs) == {"qwen35-2b", "qwen35-4b-s"}
+    assert catalog.plan(hw, "ollama")["assess"] == min(runs, key=runs.get)
+
+
+@pytest.mark.parametrize("ram", [8, 16])
+def test_a_graphics_card_of_an_unknown_kind_counts_as_none(ram):
+    """hardware.detect says "gpu-maybe" for e.g. an Intel Arc card."""
+    maybe = {**computer("cpu", 0, ram=ram), "accel": "gpu-maybe", "vram_gb": 4}
+    assert catalog.plan(maybe, "ollama")["assess"] == catalog.plan(computer("cpu", 0, ram=ram), "ollama")["assess"]
+
+
+def test_the_limits_fit_the_computer():
+    """Hours for a class set and closing other programs: only where the processor works, not with a small graphics card."""
+    said = {name: [r["key"] for r in catalog.plan(hw, "ollama")["reasons"]["assess"]] for name, hw in
+            {"laptop": computer("cpu", 0, ram=8), "mac": computer("apple", 8, os="mac"), "card": computer("gpu", 6, ram=16)}.items()}
+    assert {k: ("pl_small" in v, "pl_small_slow" in v) for k, v in said.items()} == {"laptop": (True, True), "mac": (True, False), "card": (True, False)}
+
+
+def test_a_small_model_partly_on_the_processor_counts_as_slow():
+    """The setup advises the Handschrift-Turbo only where the AI is slow."""
+    m = next(m for m in catalog.recommend(computer("gpu", 4, ram=8), engine="ollama") if m["key"] == "qwen35-2b")
+    assert (m["fit"], m["sec_per_page"]) == ("slow", 210)
+
+
+def test_every_reason_has_its_text_in_both_languages():
+    texts = (Path(__file__).parents[1] / "web" / "i18n-app.js").read_text(encoding="utf-8")
+    for hw in (computer("cpu", 0, ram=8), computer("apple", 8, os="mac"), computer("gpu", 6, ram=16), computer("gpu", 16)):
+        for r in (r for job in catalog.plan(hw, "ollama")["reasons"].values() for r in job):
+            assert len(re.findall(rf"\b{re.sub('_(apple|ram)$', '', r['key'])}: ", texts)) == 2, r["key"]
+
+
+def test_no_question_mark_stands_for_a_value_that_was_not_measured():
+    reasons = catalog.plan(computer("cpu", 0, ram=8), "ollama")["reasons"]
+    assert "?" not in [v for job in reasons.values() for r in job for v in r["vars"].values()]
+
+
+def test_the_teacher_is_asked_to_close_other_programs_where_the_memory_is_tight():
+    tight = lambda hw: {m["key"]: m["tight"] for m in catalog.recommend(hw, engine="ollama") if m.get("small") and m["fit"] != "no"}
+    assert tight(computer("cpu", 0, ram=8)) == {"qwen35-2b": True, "qwen35-4b-s": True}
+    assert tight(computer("apple", 8, os="mac")) == {"qwen35-2b": False, "qwen35-4b-s": True}
+    assert not any(tight(computer("cpu", 0, ram=16)).values())
+
+
+def test_a_small_model_assesses_without_thinking():
+    """The 2B thought to the very end of its room (18 000 tokens) about one task: more than an hour on a laptop."""
+    small = [m for m in catalog.MODELS if m.get("small")]
+    assert small and not any(catalog.think_value(m["pull"], level) for m in small for level in ("medium", "high"))
 
 
 def test_the_advice_names_the_model_its_download_and_the_expected_time():

@@ -45,10 +45,12 @@ jobs:
         # party (Apache-2.0, B. Kiessling) pinned to the commit tested on 2026-11-14 (reads with Kraken 7.0.3);
         # the graphics-card builds take PyTorch from its CUDA / ROCm index (rocm7.0: tested on an RX 6800, 2026-11-14)
         run: python -m pip install "kraken==7.0.3" "torch==2.10.*" torchvision pyinstaller "party @ git+https://github.com/mittagessen/party@c2589b1" --extra-index-url https://download.pytorch.org/whl/${{ matrix.torch }}
+      - name: Without the JPEG XL reader (GPL-3.0; party works without it, PenPal never sends JPEG XL) (#314)
+        run: python -m pip uninstall -y pillow-jxl-plugin
       - name: Base model (McCATMuS, CC-BY-4.0)
         shell: bash
         run: |
-          kraken get 10.5281/zenodo.13788177
+          for try in 1 2 3 4; do kraken get 10.5281/zenodo.13788177 && break; [ $try = 4 ] && exit 1; sleep 30; done   # Zenodo times out now and then
           mkdir -p packaging/turbo/models
           find ~ -name "McCATMuS_nfd_nofix_V1.mlmodel" -exec cp {} packaging/turbo/models/ \; -quit
           ls -la packaging/turbo/models
@@ -62,10 +64,12 @@ jobs:
             --copy-metadata kraken --copy-metadata torch --copy-metadata lightning --copy-metadata torchmetrics \
             --copy-metadata lightning_utilities --copy-metadata htrmopo \
             --copy-metadata rich --copy-metadata torchvision --copy-metadata numpy \
-            --collect-all party --copy-metadata party --collect-submodules timm --copy-metadata timm
+            --collect-all party --copy-metadata party --collect-submodules timm --copy-metadata timm \
+            --exclude-module readline   # GPL-3.0 on Linux; only for typing into a Python prompt (#314)
           # lightning decides by these package records whether a part is there: without "rich" its training
           # progress (CustomProgress) is missing and every training stops at once (found 2026-11-14)
           mv dist/penpal-turbo dist/turbo
+          python tools/collect_licences.py dist/turbo/LICENCES.txt --turbo --package dist/turbo   # licence texts of everything in it (#314)
       - name: Self-test – start, answer, process a page
         timeout-minutes: 20   # a hang must not use up hours of build time
         shell: bash

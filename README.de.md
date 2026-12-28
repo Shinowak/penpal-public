@@ -85,8 +85,8 @@ Die Bilder zeigen eine erfundene Klasse, keine echten Schüler:innen.
   eigenen kleinen Messung). Bei handschriftlichen Arbeiten beurteilt deshalb die Lehrkraft die Sprache am Foto. Getippte Arbeiten sind
   nicht betroffen.
 - **Fehlerfrei lesen.** Darum ist das Prüfen der Texte ein eigener Schritt.
-- **Auf jedem Computer gut laufen.** Ohne Grafikkarte kann das Lesen einer Seite mehrere Minuten dauern, und bei 8 GB
-  Arbeitsspeicher passt keines der angebotenen Modelle.
+- **Auf jedem Computer gut laufen.** Ohne Grafikkarte kann das Lesen einer Seite mehrere Minuten dauern. Bei 8 GB
+  Arbeitsspeicher passt nur ein kleines Modell: Es liest ungenauer, und seine Punktvorschläge sind nur ein grober Anhaltspunkt.
 
 Das ist eine **Tester-Version**. Entwickelt und benutzt wird PenPal unter Linux mit einer AMD-Grafikkarte. Die Pakete für
 Windows und macOS werden beim Bauen automatisch installiert und ausprobiert. Auf echten Windows- und Mac-Computern und mit
@@ -101,7 +101,7 @@ Lade das Paket für dein System von den [Veröffentlichungen](https://github.com
 |---|---|
 | Grafikkarte ab 16 GB, Mac ab 24 GB | [Magnitude](https://magnitude.dev) |
 | Grafikkarte mit 8 bis 12 GB, Mac mit 16 GB, Laptop mit 16 GB (langsam) | [Ollama](https://ollama.com) |
-| 8 GB Arbeitsspeicher ohne Grafikkarte, Mac mit 8 GB | keinen, kein angebotenes Modell passt |
+| 8 GB Arbeitsspeicher ohne Grafikkarte, Mac mit 8 GB, Grafikkarte mit 6 GB | [Ollama](https://ollama.com) mit einem kleinen Modell (mit Grenzen, siehe oben) |
 
 [Strata](https://github.com/Niko1221/Strata) lässt sich als dritter, experimenteller KI-Motor wählen. Macs brauchen einen Apple-Chip (M1 oder neuer).
 

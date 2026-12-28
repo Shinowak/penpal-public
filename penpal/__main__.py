@@ -25,7 +25,7 @@ def self_test(out: str | None = None, window: bool = False) -> int:
     for f in ("web/index.html", "web/app.js", "web/i18n.js", "web/i18n-app.js", "web/style.css", "web/fonts/Inter.ttf",
               "penpal/data/es_human_sciences_descriptors.json", "penpal/data/es_biology_descriptors.json"):
         checks[f] = resource(*f.split("/")).is_file()
-    for mod in ("webview", "docx", "openpyxl", "xlrd", "pypdfium2", "PIL.Image", "pillow_heif", "numpy", "cryptography",
+    for mod in ("webview", "docx", "openpyxl", "xlrd", "pypdfium2", "PIL.Image", "pi_heif", "numpy", "cryptography",
                 "penpal.app", "penpal.pipeline", "penpal.export"):
         try:
             importlib.import_module(mod)
@@ -76,6 +76,8 @@ def self_test(out: str | None = None, window: bool = False) -> int:
             checks["windows_text_recognition"] = repr(e)
     from . import readers
     turbo = readers.turbo_dir()  # optional parts: only noted – tools/try_package.py asks for them in the finished packages
+    from . import licences
+    info["licences"] = licences.files(resource(), turbo)
     info["turbo"], info["party"] = str(turbo / readers.TURBO_EXE) if turbo else None, bool(turbo and readers.party_model())
     ok = all(v is True for v in checks.values())
     report = json.dumps({"app": APP_NAME, "version": VERSION, "ok": ok, "checks": checks, "info": info}, indent=1)

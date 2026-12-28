@@ -23,6 +23,8 @@ if ! venv/bin/python -c "import kraken, party, torch, PyInstaller" 2>/dev/null; 
     --index-strategy unsafe-best-match --extra-index-url "https://download.pytorch.org/whl/$torch"
 fi
 export PATH="$b/venv/bin:$PATH"
+# without the JPEG XL reader (GPL-3.0): party works without it, PenPal never sends JPEG XL (#314)
+VIRTUAL_ENV="$b/venv" boot/bin/uv pip uninstall -q pillow-jxl-plugin 2>/dev/null || true
 
 # base model (McCATMuS, CC-BY-4.0)
 mkdir -p "$repo/packaging/turbo/models"
@@ -40,8 +42,10 @@ python -m PyInstaller "$repo/packaging/turbo/penpal_turbo.py" --name penpal-turb
   --copy-metadata kraken --copy-metadata torch --copy-metadata lightning --copy-metadata torchmetrics \
   --copy-metadata lightning_utilities --copy-metadata htrmopo \
   --copy-metadata rich --copy-metadata torchvision --copy-metadata numpy \
-  --collect-all party --copy-metadata party --collect-submodules timm --copy-metadata timm
+  --collect-all party --copy-metadata party --collect-submodules timm --copy-metadata timm \
+  --exclude-module readline   # GPL-3.0 on Linux; only for typing into a Python prompt (#314)
 mv dist/penpal-turbo dist/turbo
+python "$repo/tools/collect_licences.py" dist/turbo/LICENCES.txt --turbo --package dist/turbo   # licence texts of everything in it (#314)
 
 # self-test: start, answer, read a page
 python - <<'EOF'

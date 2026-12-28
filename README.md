@@ -81,8 +81,8 @@ The pictures show an invented class, no real pupils.
 - **Judge language in handwriting.** While reading, the AI silently corrects many spelling mistakes (24 of 33 in a
   small measurement of our own). In handwritten work the teacher therefore judges the language from the photo. Typed work is not affected.
 - **Read without mistakes.** That is why checking the texts is a step of its own.
-- **Run well on every computer.** Without a graphics card, reading one page can take several minutes, and with 8 GB of
-  memory no model on offer fits.
+- **Run well on every computer.** Without a graphics card, reading one page can take several minutes. With 8 GB of
+  memory only a small model fits: it reads less accurately, and the points it suggests are only a rough starting point.
 
 This is a **tester version**. PenPal is developed and used on Linux with an AMD graphics card. The packages for Windows and
 macOS are installed and tried automatically when they are built. On real Windows and Mac computers and with NVIDIA graphics
@@ -97,7 +97,7 @@ Download the package for your system from the [releases](https://github.com/Shin
 |---|---|
 | Graphics card with 16 GB or more, Mac with 24 GB or more | [Magnitude](https://magnitude.dev) |
 | Graphics card with 8 to 12 GB, Mac with 16 GB, laptop with 16 GB (slow) | [Ollama](https://ollama.com) |
-| 8 GB of memory without a graphics card, Mac with 8 GB | none, no model on offer fits |
+| 8 GB of memory without a graphics card, Mac with 8 GB, graphics card with 6 GB | [Ollama](https://ollama.com) with a small model (with limits, see above) |
 
 [Strata](https://github.com/Niko1221/Strata) can be chosen as an experimental third engine. Macs need an Apple chip (M1 or newer).
 

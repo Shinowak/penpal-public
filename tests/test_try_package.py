@@ -18,7 +18,7 @@ def program(file: Path, body: str) -> Path:
     return file
 
 
-def installed(tmp_path, ok=True, with_turbo=True, party=True, text="Klimadiagramm Palermo"):
+def installed(tmp_path, ok=True, with_turbo=True, party=True, text="Klimadiagramm Palermo", licences=("PenPal", "turbo")):
     """A stand-in for an installed PenPal with its Turbo."""
     turbo = program(tmp_path / "turbo" / "penpal-turbo", f"""
 for a in sys.argv[1:]:
@@ -26,7 +26,10 @@ for a in sys.argv[1:]:
     print("a warning that is not JSON")
     print(json.dumps({{"ok": True, "party": {party}}} if m["cmd"] == "ping" else {{"ok": True, "lines": [{{"text": {text!r}}}]}}))
 """)
-    info = {"turbo": str(turbo) if with_turbo else None, "party": party}
+    texts = {"PenPal": tmp_path / "LICENCES.txt", "turbo": tmp_path / "turbo" / "LICENCES.txt"}
+    for k in licences:
+        texts[k].write_text("texts")
+    info = {"turbo": str(turbo) if with_turbo else None, "party": party, "licences": {k.lower(): str(texts[k]) for k in licences}}
     return program(tmp_path / "PenPal", f"""
 out = sys.argv[1].partition("=")[2]
 open(out, "w").write(json.dumps({{"ok": {ok}, "checks": {{}}, "info": {info!r}}}))
@@ -43,7 +46,8 @@ def test_a_complete_package_passes(tmp_path):
 
 
 @pytest.mark.parametrize("fault, said", [
-    ({"ok": False}, "self-test"), ({"with_turbo": False}, "Handschrift-Turbo"), ({"party": False}, "party"), ({"text": "###"}, "read")])
+    ({"ok": False}, "self-test"), ({"with_turbo": False}, "Handschrift-Turbo"), ({"party": False}, "party"), ({"text": "###"}, "read"),
+    ({"licences": ()}, "licence texts of PenPal"), ({"licences": ("PenPal",)}, "licence texts of the Handschrift-Turbo")])
 def test_a_package_with_a_part_missing_or_not_working_fails_and_names_it(tmp_path, fault, said):
     done = tried(installed(tmp_path, **fault))
     assert done.returncode != 0

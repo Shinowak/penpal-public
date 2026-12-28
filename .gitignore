@@ -22,3 +22,6 @@ packaging/turbo/models/
 # Handschrift-Turbo and the party model built or unpacked on this computer (next to PenPal, found there)
 /turbo/
 /party/
+
+# licence texts of the packages: collected while building (tools/collect_licences.py)
+/LICENCES.txt

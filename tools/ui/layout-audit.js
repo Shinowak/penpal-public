@@ -102,7 +102,7 @@ async function report(state) {
     ["learned", async () => go({ type: "learned" })],
     ["dlg:settings", async () => { await showSettings(); }],
     ["dlg:models", async () => { closeModal(); await modelDialog(); await sleep(800); }],
-    ["dlg:about", async () => { closeModal(); showAbout(); }],
+    ["dlg:about", async () => { closeModal(); await showAbout(); }],
     ["dlg:privacy", async () => { closeModal(); showPrivacy(); }],
     ["dlg:keys", async () => { closeModal(); showKeys(); }],
     ["dlg:class-edit", async () => { closeModal(); classForm(S.classes.find(c => c.id === CLS)); }],

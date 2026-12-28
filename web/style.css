@@ -416,7 +416,7 @@ details.log pre { font: 11.5px/1.5 var(--mono); background: var(--bg-2); padding
 .modal ul { padding-left: 1.1em; } .modal li { margin: var(--sp-1) 0; }
 .lic { width: 100%; border-collapse: collapse; font-size: 13px; margin: var(--sp-2) 0 var(--sp-3); }
 .lic td { padding: var(--sp-2) 0; border-bottom: 1px solid var(--line); }
-.lic td:last-child { text-align: right; color: var(--text-2); }
+.lic td:last-child { white-space: nowrap; text-align: right; color: var(--text-2); }
 .toast { position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%); background: var(--invert-bg); color: var(--invert-text); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-s); font-weight: 500; z-index: 60; display: none; box-shadow: var(--shadow-l); }
 .toast.show { display: block; animation: rise .2s; }
 .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 70; display: none; align-items: center; justify-content: center; cursor: zoom-out; padding: var(--sp-4); }

@@ -13,6 +13,8 @@ Alles läuft auf deinem Rechner. Fotos, Texte und Bewertungen verlassen ihn nich
 ## Was du brauchst
 
 - **Mac:** Apple-Chip (M1 oder neuer), macOS 13 oder neuer. **Windows:** Windows 10/11. Etwa 15 GB freien Platz.
+  Am besten 16 GB Arbeitsspeicher oder mehr. Mit 8 GB läuft nur ein kleines Modell: mehrere Minuten je Seite, ungenauer beim Lesen,
+  Punktvorschläge nur als grober Anhaltspunkt.
 - Eine echte Klassenarbeit oder einen Test: **Fotos der Schülerarbeiten** (5–25 Seiten genügen), die
   **Aufgabenstellung** und – wenn vorhanden – deinen **Erwartungshorizont**, außerdem die **Namensliste** der Klasse.
 - Etwa 1–2 Stunden, gern auf zwei Termine verteilt.

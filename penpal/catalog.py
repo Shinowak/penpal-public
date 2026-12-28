@@ -7,6 +7,9 @@ a small working area). `download_gb` = size of the download.
 
 # quality: 1..5 judgement (used to pick the assessing model; reading quality is in NOTES → our_test)
 # open_source: True only for OSI-approved licences (Apache-2.0, MIT)
+# small: for computers with 8 GB, proposed only where no other model runs well (#315). It works without thinking (it finds no
+# end) and says what it cannot do: read = % of the words recognisable on untidy pages; sec = seconds per page we measured on
+# four processor cores and on a graphics card, and what we expect on a Mac with 8 GB.
 MODELS = [
     {
         # OpenAI's open model: a good all-rounder for the ASSISTANT (conversation, explanations, looking things up).
@@ -138,6 +141,34 @@ MODELS = [
         "moe": False,
         "quality": 2,
         "tested": True,
+    },
+    {
+        "key": "qwen35-4b-s",
+        "pull": "qwen3.5:4b-q4_K_M",
+        "name": "Qwen 3.5 · 4B compact",
+        "family": "Qwen (Alibaba)",
+        "license": "Apache-2.0",
+        "open_source": True,
+        "download_gb": 3.4,
+        "need_gb": 4.7,
+        "moe": False,
+        "quality": 2,
+        "tested": True,
+        "small": {"read": 88, "sec": {"cpu": 220, "apple": 120, "gpu": 20}},
+    },
+    {
+        "key": "qwen35-2b",
+        "pull": "qwen3.5:2b-q8_0",
+        "name": "Qwen 3.5 · 2B",
+        "family": "Qwen (Alibaba)",
+        "license": "Apache-2.0",
+        "open_source": True,
+        "download_gb": 2.7,
+        "need_gb": 3.6,
+        "moe": False,
+        "quality": 1,
+        "tested": True,
+        "small": {"read": 84, "sec": {"cpu": 210, "apple": 90, "gpu": 10}},
     },
     {
         "key": "olmocr2-7b",
@@ -285,6 +316,18 @@ NOTES = {  # key: (strengths de, weaknesses de, strengths en, weaknesses en, our
         'Reads very well (96 %) and keeps many pupils’ mistakes (58 %); fast when it fits into memory completely',
         'Needs about 21 GB; on 16 GB part of it runs on the processor (slower)',
         {'content': 96, 'keep': 58, 'sec': 52}),
+    'qwen35-4b-s': (
+        'Für wenig Speicher; liest auch unsaubere Schrift erkennbar (88 % der Wörter), eine volle, hastig geschriebene A4-Seite zu 89 %',
+        'Auf dem Prozessor langsam (mehrere Minuten je Seite) und mit 8 GB nur, wenn sonst nichts läuft; Punktvorschläge weichen stark von denen eines großen Modells ab, meist strenger – nur ein grober Anhaltspunkt',
+        'For little memory; reads untidy writing recognisably, too (88 % of the words), a full page in hasty writing 89 %',
+        'Slow on the processor (several minutes per page), and with 8 GB only when nothing else is running; suggested points differ a lot from those of a large model, mostly stricter – only a rough starting point',
+        None),
+    'qwen35-2b': (
+        'Läuft mit 8 GB Arbeitsspeicher ohne Grafikkarte; liest unsaubere Schrift zu 84 %, eine volle, hastig geschriebene A4-Seite zu 80 %',
+        'Auf dem Prozessor langsam (mehrere Minuten je Seite); Punktvorschläge sind nur ein grober Anhaltspunkt – für eine Antwort, der ein großes Modell keine Punkte gab, schlug es mehr als die Hälfte vor',
+        'Runs with 8 GB of memory without a graphics card; reads 84 % of untidy writing, a full page in hasty writing 80 %',
+        'Slow on the processor (several minutes per page); suggested points are only a rough starting point – for an answer a large model gave no points it suggested more than half',
+        None),
     'gemma4-12b': (
         'Schnell, liest den Inhalt gut (95 %)',
         'Verbessert Schülerfehler oft still (bei Bio alle) – nur, wenn Sprache nicht bewertet wird',
@@ -342,6 +385,7 @@ _DE = {
     "qwen4-35b-s": {"name": "Qwen 4 · 35B kompakt"},
     "qwen3vl-30b": {"name": "Qwen3-VL · 30B (schneller Mix)"},
     "ministral3-8b": {"family": "Mistral (Frankreich)"},
+    "qwen35-4b-s": {"name": "Qwen 3.5 · 4B kompakt"},
 }
 
 
@@ -395,6 +439,7 @@ def budget(hw: dict) -> dict:
     return {"fast_gb": 0.0, "slow_gb": max(0.0, ram - 5.0)}
 
 
+SMALL_ROOM = 2.0  # GB a small model may take of what is otherwise left to other programs: the teacher is asked to close them
 APPLE_SPEED = 0.6  # an Apple chip against the graphics card we measured on (a rough estimate, not measured)
 
 
@@ -415,6 +460,10 @@ def assess(model: dict, hw: dict) -> dict:
         fit = "no"
     if fit == "slow" and not model["moe"] and need > 8:
         fit = "no"      # a big dense model on a laptop processor: minutes per page, not useful
+    if model.get("small"):
+        tight = fit == "no" and hw.get("accel") != "gpu" and need <= b["fast_gb"] + b["slow_gb"] + SMALL_ROOM
+        chip = "apple" if hw.get("accel") == "apple" else "gpu" if fit == "fast" else "cpu"
+        return {"fit": "slow" if tight or fit == "ok" else fit, "disk_ok": disk_ok, "sec_per_page": model["small"]["sec"][chip], "tight": tight}
     sec = _estimate(model, hw, fit)
     measured, scale = model.get("our_test"), 1.0
     if not measured and model.get("like") in BY_KEY:  # untested variant of a measured model: scale by its size
@@ -457,6 +506,14 @@ def recommend(hw: dict, lang: str | None = None, engine: str | None = None) -> l
     usable = [m for m in out if m["fit"] != "no" and m["disk_ok"] and (m.get("our_test") or {}).get("content", 100) >= 50
               and not m.get("read_only") and not m.get("text_only")
               and not (m.get("page_sec") and m["fit"] == "slow")]  # measured on a 16 GB card only
+    # a small model only where every other one is slow and this one runs on the fast chip, or where nothing else runs at all
+    full, small = ([m for m in usable if bool(m.get("small")) is s] for s in (False, True))
+    full_runs_well = any(m["fit"] in ("fast", "ok") or m["sec_per_page"] <= 180 for m in full)
+    small_fast = [m for m in small if m["fit"] == "fast"]
+    if small_fast and not full_runs_well:
+        usable = small_fast
+    else:
+        usable = full or sorted(small, key=lambda m: m["need_gb"])[:1]
     # prefer quality, but don't recommend anything slower than ~3 min/page
     usable.sort(key=lambda m: (m["sec_per_page"] <= 180, m["quality"], -m["sec_per_page"]), reverse=True)
     if usable:
@@ -530,6 +587,9 @@ def plan(hw: dict, engine: str | None = None) -> dict:
         return round(((a["sec_per_page"] - r["sec_per_page"]) * PLAN_PAGES - swap) / 60)
 
     reasons = {"assess": [{"key": "pl_assess_" + a["fit"], "vars": {"m": a["name"], "s": a["sec_per_page"]}}], "read": [], "read_fix": []}
+    if a.get("small"):
+        reasons["assess"] += [{"key": "pl_small", "vars": {"r": a["small"]["read"]}}] + [
+            {"key": key, "vars": {}} for key, so in (("pl_small_slow", a["fit"] == "slow"), ("pl_small_tight", a["tight"])) if so]
 
     # language NOT assessed: content first, then speed
     fix = None
@@ -563,7 +623,7 @@ def plan(hw: dict, engine: str | None = None) -> dict:
                                  "vars": {"r": keep["name"], "rk": kt["keep"], "ak": ak, "rc": kt["content"], "rs": keep["sec_per_page"], "as": a["sec_per_page"]}},
                                 mem_reason]
     if keep is None:
-        reasons["read"].append({"key": "pl_keep_same", "vars": {"m": a["name"], "ak": ak if ak is not None else "?"}})
+        reasons["read"].append({"key": "pl_keep_same", "vars": {"m": a["name"], "ak": ak}} if ak is not None else {"key": "pl_keep_unknown", "vars": {"m": a["name"]}})
     if fix is not None and ak is not None and fix["our_test"]["keep"] < ak - 10 and keep is None:
         reasons["read_fix"].append({"key": "pl_fix_note", "vars": {"r": fix["name"]}})
     return {"mode": "multi" if (fix or keep) else "single", "assess": a["key"],

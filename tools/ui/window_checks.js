@@ -694,6 +694,14 @@ SC.setup_says_true = async () => {
   m.fit = "fast"; renderWizard(); got.push(says("tb_here_worth", "tb_here_fast"));
   return { expected: "m_none m_none_disk tb_here_worth tb_here_fast", got: got.join(" ") };
 };
+// a computer with 8 GB: the setup proposes a small model and says what it cannot do (#315)
+SC.small_model_says_its_limits = async () => {
+  startWizard("model", "first");
+  await until(() => document.querySelector("[name=aiEngine]") && S.wizard.turbo, "engines");
+  const says = () => document.body.innerText.includes(t("pl_small", { r: 84 })) && !document.body.innerText.includes(t("m_cpu_note")), before = says();
+  Object.assign(S.wizard, await api().recommend_for({ accel: "cpu", vram_gb: 0, ram_gb: 8, disk_free_gb: 300 }, "ollama"), { jobs: null }); renderWizard();
+  return { expected: "false Qwen 3.5 · 2B true", got: [before, S.wizard.models.find(m => m.key === S.wizard.jobs.assess)?.name, says()].join(" ") };
+};
 SC.engine_proposed = async () => {
   startWizard("model", "first");
   const engines = () => [...document.querySelectorAll("label.engine")].filter(x => x.querySelector("[name=aiEngine]"));
@@ -705,4 +713,11 @@ SC.engine_proposed = async () => {
   await until(() => engines().length === 3, "engines again");
   engines()[0].querySelector("input").click(); await until(() => S.wizard.engine === "ollama" && !S.wizard.engineBusy, "Ollama chosen");
   return { expected: "Magnitude+why 3 ollama null", got: [said.join(), here, S.wizard.engine, String(S.wizard.setup.error)].join(" ") };
+};
+// "About PenPal" names the parts with licence and author, also those of the Handschrift-Turbo (#314)
+SC.about_names_the_parts = async () => {
+  await showAbout();
+  const rows = [...document.querySelectorAll("table.lic tr")].map(r => r.innerText.replace(/\s+/g, " "));
+  const has = (...w) => rows.filter(r => w.every(x => r.includes(x))).length;
+  return { expected: "1 1 1 true", got: [has("qrcode", "BSD-3-Clause"), has("McCATMuS", "CC-BY-4.0", "Alix Chagué", "doi.org"), has("Swin", "MIT", "Microsoft"), rows.length > 20].join(" ") };
 };

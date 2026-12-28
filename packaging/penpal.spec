@@ -12,17 +12,19 @@ ICON = str(ROOT / "packaging" / "icons" / {"win32": "penpal.ico", "darwin": "pen
 a = Analysis(
     [str(ROOT / "packaging" / "launch.py")],
     pathex=[str(ROOT)],
-    datas=[(str(ROOT / "web"), "web"), (str(ROOT / "penpal" / "data"), "penpal/data"), (str(ROOT / "LICENSE"), ".")],
+    datas=[(str(ROOT / "web"), "web"), (str(ROOT / "penpal" / "data"), "penpal/data"), (str(ROOT / "LICENSE"), "."),
+           (str(ROOT / "LICENCES.txt"), ".")],  # tools/collect_licences.py writes it before (#314)
     # loaded on demand inside PenPal – PyInstaller cannot see these imports
     hiddenimports=["penpal.app", "penpal.pipeline", "penpal.export", "penpal.handwriting", "penpal.students",
-                   "penpal.readers", "penpal.feedback_blocks", "qrcode", "pillow_heif", "xlrd", "openpyxl", "docx", "pypdfium2", "cryptography"]
+                   "penpal.readers", "penpal.feedback_blocks", "qrcode", "pi_heif", "xlrd", "openpyxl", "docx", "pypdfium2", "cryptography"]
                   + ["penpal.printocr", "penpal.typed"]
                   + (["objc", "Foundation", "Vision"] if sys.platform == "darwin" else [])  # Apple's text recognition
                   + (["winrt.windows.media.ocr", "winrt.windows.globalization", "winrt.windows.graphics.imaging",
                       "winrt.windows.storage", "winrt.windows.storage.streams", "winrt.windows.foundation"]
                      if sys.platform == "win32" else []),  # the text recognition built into Windows (printed text)
     # never needed: other GUI toolkits pywebview could use, test tools
-    excludes=["tkinter", "PyQt5", "PyQt6", "PySide2", "PySide6", "qtpy", "pytest", "ruff"],
+    excludes=["tkinter", "PyQt5", "PyQt6", "PySide2", "PySide6", "qtpy", "pytest", "ruff",
+              "readline"],
     # Linux (GTK): only the default theme and our two languages – not every icon theme of the build machine
     hooksconfig={"gi": {"icons": ["Adwaita"], "themes": ["Adwaita"], "languages": ["de", "en"]}},
     noarchive=False,

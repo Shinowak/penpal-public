@@ -211,6 +211,34 @@ Dieselben 23 Aufgaben und 32k Kontext, ein Durchlauf; RAM-Grenze 20 statt 16 GB.
 
 Eine Seite kam mit 627 Token an, bei Qwen 4 mit rund 3200: Das Bild wird vermutlich stark verkleinert. **Nicht angeboten.**
 
+## Kleine Modelle für 8 GB Arbeitsspeicher (28. Dezember 2026, #315)
+
+Ollama 0.40.26, Qualität auf der RX 6800 gemessen, je ein Durchlauf. **Lesen:** sechs unsaubere Seiten, darunter eine volle, hastig
+geschriebene A4-Seite (270 Wörter, Vergleichstext vom Foto abgeschrieben, nicht von der Lehrkraft geprüft), sonst der Text in PenPal. Gezählt ist der
+Anteil der Wörter, die erkennbar und in der Reihenfolge ankommen: kleine Abweichungen der Schreibweise zählen als richtig, Zahlen müssen
+stimmen. **Bewerten:** 8 Bewertungen aus 4 Arbeiten; die Vergleichspunkte sind übernommene Vorschläge eines großen Modells.
+
+| | Lesen, 6 Seiten | volle A4-Seite | Abstand der Punkte | Richtung | |
+|---|---|---|---|---|---|
+| Qwen 3.5 4B (Q4_K_M, 3,4 GB) | 88 % | 89 % | 3,9 | 2,1 strenger | angeboten |
+| Qwen 3.5 2B (Q8, 2,7 GB) | 84 % | 80 % | 2,4 | 0,1 strenger | angeboten |
+| Ministral 3 3B (3,0 GB) | 72 % | 50 % | 3,1 | 1,1 strenger | nicht angeboten |
+| Gemma 4 E2B (QAT, 4,3 GB) | 47 %, eine Seite in Wiederholungen | 31 % | 3,0 | 1,4 strenger | nicht angeboten |
+| zum Vergleich: der Text des großen Modells in PenPal | 98 % | 93 % | – | – | |
+
+Auf fünf der sechs Seiten ist der Vergleichstext aus diesem großen Modell entstanden, seine 98 % sind deshalb geschönt; die A4-Seite nicht.
+
+**Mit Nachdenken unbrauchbar:** Das 2B dachte bei einer Aufgabe bis zur Grenze von 18.000 Token nach. Beide arbeiten in PenPal deshalb ohne.
+
+**Wie ein Laptop mit 8 GB** (nur Prozessor, 4 Kerne eines Desktop-Prozessors, höchstens 5 GB Speicher, kein Auslagern, Kontext 16k):
+
+| | je Seite | je Aufgabe | belegter Speicher |
+|---|---|---|---|
+| Qwen 3.5 4B | 216 s | rund 50 s | 4,5 GB |
+| Qwen 3.5 2B | 210 s | 55–77 s | 3,6 GB |
+
+Ein echter Laptop ist vermutlich langsamer. Macs mit 8 GB sind nicht gemessen, ihre Zeiten in PenPal sind geschätzt.
+
 ## Maßstab der Lehrkraft bei offenen Fragen (20. Dezember 2026, #200)
 
 Magnitude mit Qwen 4 klein (UD-IQ2_XS, DFlash2), RX 6800. 8 bestätigte Arbeiten, Aufgaben A3 (10 Punkte) und A6 (8 Punkte), je zweimal

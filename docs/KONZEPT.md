@@ -199,7 +199,8 @@ Datenschutzbeauftragter – genaue Rechtsgrundlage vor dem Installer recherchier
 | Mitgelieferte Leistungsdeskriptoren (Humanwissenschaften S1–S3, `penpal/data/`) | **prüfen**, ob Weitergabe erlaubt; sonst zur Laufzeit aus dem offiziell geladenen PDF auslesen | ○ |
 | Texte der Schüler:innen | nur zur Bewertung verarbeitet, nichts veröffentlicht, nichts zum Training weitergegeben | ✓ |
 | PenPal selbst | EUPL-1.2 (Open Source, Quelltext einsehbar) | ✓ |
-| Fremde Programme und Modelle | Liste mit Zweck und Lizenz im Installer und unter „Über PenPal“; Lizenztexte werden mitgeliefert (Ollama, Python, pywebview, python-docx, openpyxl, Pillow, Schrift Inter …); Modell-Lizenzen (Qwen, Gemma) und deren Nutzungsbedingungen vor Auswahl prüfen | ○ |
+| Fremde Programme und Modelle | Liste mit Zweck und Lizenz im Installer und unter „Über PenPal“ (`penpal/licences.py`); die Lizenztexte aller Bausteine liegen in jedem Paket (`LICENCES.txt`, beim Bauen gesammelt; fehlt einer oder steht ein Baustein unter der GPL, bricht der Bau ab) | ✓ |
+| KI-Modelle, die später geladen werden | Lizenz steht bei der Auswahl; Nutzungsbedingungen vor der Aufnahme in den Katalog prüfen | ○ |
 
 ### Haftung und Hinweise
 

@@ -40,9 +40,13 @@ Open Source
 -----------
 PenPal steht unter der EUPL-1.2 (Europäische Open-Source-Lizenz). Enthaltene Bausteine:
 Python (PSF), pywebview (BSD-3-Clause), python-docx (MIT), openpyxl (MIT), xlrd (BSD-3-Clause),
-pypdfium2 (Apache-2.0/BSD-3-Clause), Pillow (MIT-CMU), pillow-heif (BSD-3-Clause),
-NumPy (BSD-3-Clause), cryptography (Apache-2.0/BSD-3-Clause), pywinrt für die
+pypdfium2 (Apache-2.0/BSD-3-Clause), Pillow (MIT-CMU), pi-heif (BSD-3-Clause, mit libheif und libde265, LGPL-3.0),
+NumPy (BSD-3-Clause), qrcode (BSD-3-Clause), cryptography (Apache-2.0/BSD-3-Clause), pywinrt für die
 Windows-Texterkennung (MIT), Schrift Inter (SIL OFL 1.1).
+Im Handschrift-Turbo (liest Handschrift): Kraken (Apache-2.0), PyTorch (BSD-3-Clause), Grundmodell
+McCATMuS (CC-BY-4.0, Alix Chagué); im party-Modell: party und bytellama (Apache-2.0, Benjamin Kiessling),
+Swin Transformer (MIT, Microsoft).
+Wozu jeder Baustein da ist und alle Lizenztexte: in PenPal unter „Über PenPal“.
 Später geladen: Ollama (MIT), Magnitude (Apache-2.0) oder Strata (MIT) und ein offenes KI-Modell (z. B. Qwen, Apache-2.0).
 
 Rechtliches in Kürze

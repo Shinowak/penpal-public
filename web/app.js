@@ -5985,24 +5985,27 @@ function exportTab() {
 }
 
 // ================================================================ about / privacy / settings
-function showAbout() {
-  const model = S.state.model_info;
+async function showAbout() {
+  const model = S.state.model_info, about = await api().about_parts();  // the parts and their licences: penpal/licences.py
+  const row = (a, b, more) => h("tr", {}, h("td", {}, a, more ? h("div", { class: "small muted" }, more) : null), h("td", {}, b));
+  const part = p => row(p.name, p.licence, [p.use[S.lang] || p.use.en, p.by ? " · " + p.by : null, p.url ? " · " : null,
+    p.url ? h("a", { href: "#", onclick: e => { e.preventDefault(); api().open_url(p.url); } }, p.url.replace("https://", "")) : null]);
+  const table = rows => h("table", { class: "lic" }, h("tbody", {}, rows));
   modal(() => [
     h("h2", {}, t("about_title")),
     h("p", { html: t("a_built", { author: S.state.author }) }),
     h("p", { class: "muted" }, t("a_why")),
     h("h3", {}, t("a_oss_t")), h("p", { html: t("a_oss") }),
     h("h3", {}, t("a_parts")),
-    h("table", { class: "lic" }, h("tbody", {},
-      [[t("a_c_penpal"), "EUPL-1.2"], [t("a_c_engine", { engine: ENGINE_NAMES[S.state.settings.engine] || "Ollama" }), S.state.settings.engine === "magnitude" ? "Apache-2.0" : "MIT"],
-       model ? [t("a_c_model", { name: model.name }), model.license] : null,
-       ...[...new Set(["read", "read_fix"].map(j => S.state.jobs?.[j]).filter(m => m && m.key && m.key !== model?.key))].map(m => [t("a_c_read_model", { name: m.name }), m.license]),
-       [t("a_c_webview"), "BSD-3-Clause"], [t("a_c_pillow"), "MIT-CMU / BSD-3"], ["python-docx · openpyxl · pypdfium2", "MIT · MIT · Apache-2.0/BSD"], [t("a_c_font"), "SIL OFL 1.1"],
-       ...(S.state.os === "mac" ? [[t("a_c_vision"), "MIT · Apple"]] : []),
-       ...(S.state.os === "windows" ? [[t("a_c_winocr"), "MIT · Microsoft"]] : []),
-       ...(S.state.print_ocr === "tesseract" ? [[t("a_c_tesseract"), "Apache-2.0"]] : []), [t("a_c_turbo"), "Apache-2.0 · CC-BY-4.0"],
-       [t("a_c_party"), "Apache-2.0 · Apache-2.0 · MIT"]]
-        .filter(Boolean).map(([a, b]) => h("tr", {}, h("td", {}, a), h("td", {}, b))))),
+    table([row(t("a_c_penpal"), "EUPL-1.2"), row(t("a_c_engine", { engine: ENGINE_NAMES[S.state.settings.engine] || "Ollama" }), S.state.settings.engine === "magnitude" ? "Apache-2.0" : "MIT"),
+      model ? row(t("a_c_model", { name: model.name }), model.license) : null,
+      ...[...new Set(["read", "read_fix"].map(j => S.state.jobs?.[j]).filter(m => m && m.key && m.key !== model?.key))].map(m => row(t("a_c_read_model", { name: m.name }), m.license)),
+      S.state.os === "mac" ? row(t("a_c_vision"), "Apple") : null, S.state.os === "windows" ? row(t("a_c_winocr"), "Microsoft") : null,
+      S.state.print_ocr === "tesseract" ? row(t("a_c_tesseract"), "Apache-2.0") : null,
+      ...about.parts.filter(p => !p.turbo).map(part)]),
+    h("h3", {}, t("a_parts_turbo")), table(about.parts.filter(p => p.turbo).map(part)),
+    h("p", { class: "small muted" }, t(about.texts.penpal ? "a_texts" : "a_texts_none")),
+    h("div", { class: "row" }, ["penpal", "turbo"].filter(k => about.texts[k]).map(k => btn(t("a_texts_" + k), { icon: "file", on: () => api().open_path(about.texts[k]) }))),
     h("div", { class: "row" }, btn(t("a_privacy_btn"), { icon: "shield", on: showPrivacy }), btn(t("a_offline_btn"), { icon: "wifioff", on: offlineCheck })),
     h("p", { class: "small muted", id: "offlineRes", style: "margin-top:var(--sp-3)" }),
     h("p", { class: "small muted" }, t("a_version", { v: S.state.version })),
@@ -6224,6 +6227,9 @@ function planReasons(reasons) {
     return h("li", {}, t(r.key.replace(/_(apple|ram)$/, ""), v));
   }));
 }
+// What our own test says about a model; the small ones for 8 GB were measured differently (#315)
+const testText = m => m?.small ? t("mo_small", { r: m.small.read }) + (m.tight ? " · " + t("pl_small_tight") : "")
+  : m?.our_test ? t("mo_test", { c: m.our_test.content, k: m.our_test.keep, s: m.our_test.sec }) : t("mo_untested");
 function jobsEditor({ models, plan, sel, capGb, mem, accel, onChange, busy }) {
   const byKey = k => models.find(m => m.key === k);
   const usable = m => m.fit !== "no" && (m.disk_ok || m.installed);
@@ -6232,7 +6238,6 @@ function jobsEditor({ models, plan, sel, capGb, mem, accel, onChange, busy }) {
   const planOf = j => (j === "assess" ? plan?.assess : plan?.[j]) || null;
   const valOf = j => (j === "assess" ? sel.assess : sel[j]) || null;
   const change = (j, v) => onChange({ ...sel, [j]: v || null, ...(j === "assess" && v === sel.opinion ? { opinion: null } : {}) });
-  const testLine = m => m?.our_test ? t("mo_test", { c: m.our_test.content, k: m.our_test.keep, s: m.our_test.sec }) : t("mo_untested");
   const row = j => {
     const v = valOf(j), pv = planOf(j), isPlan = v === pv;
     // a pure reader cannot assess; a text-only model (gpt-oss) cannot see photos – it is offered for the assistant only
@@ -6250,7 +6255,7 @@ function jobsEditor({ models, plan, sel, capGb, mem, accel, onChange, busy }) {
       // memory is summed up once below, for the models actually chosen
       j === "opinion" ? h("p", { class: "small muted", style: "margin:var(--sp-1) 0 0" }, t(opts.length ? "so_set" : "so_set_none"))
         : j === "chat" ? h("p", { class: "small muted", style: "margin:var(--sp-1) 0 0" }, t(v ? "jb_chat_own" : "jb_chat_same"))
-        : isPlan ? planReasons((plan?.reasons?.[j] || []).filter(r => !/^pl_(together|swap)/.test(r.key))) : h("p", { class: "small muted", style: "margin:var(--sp-1) 0 0" }, v ? testLine(byKey(v)) : t("jb_same_note")));
+        : isPlan ? planReasons((plan?.reasons?.[j] || []).filter(r => !/^pl_(together|swap)/.test(r.key))) : h("p", { class: "small muted", style: "margin:var(--sp-1) 0 0" }, v ? testText(byKey(v)) : t("jb_same_note")));
   };
   // memory: does every reader fit next to the assessing model? downloads: what is not on this computer yet
   const chosen = [...new Set([...(multi ? JOBS : ["assess"]), "chat", "opinion"].map(valOf).filter(Boolean))].map(byKey).filter(Boolean);
@@ -6297,7 +6302,7 @@ function renderModelList(box) {
   const pending = S.moSel && !selEq(S.moSel, cur);
   const jobBadge = m => (m.jobs || []).map(j => h("span", { class: "badge" }, t("jb_" + j + "_short")));
   const card = m => {
-    const n = m.notes?.[S.lang] || m.notes?.en, ot = m.our_test;
+    const n = m.notes?.[S.lang] || m.notes?.en;
     const fitTxt = !m.disk_ok && !m.installed ? t("fit_disk") : t("fit_" + m.fit);
     const fitCls = m.fit === "fast" || m.fit === "ok" ? "ok" : m.fit === "no" || (!m.disk_ok && !m.installed) ? "bad" : "warn";
     return h("div", { class: "mo" + ((m.jobs || []).length ? " cur" : "") },
@@ -6306,7 +6311,7 @@ function renderModelList(box) {
       h("div", { class: "small", style: "margin-top:var(--sp-1)" }, h("span", { class: "dot " + fitCls }), " ", h("b", {}, fitTxt),
         m.fit !== "no" ? ` · ${t("mo_here", { s: m.sec_per_page })}` : "", ` · ${t("mo_size", { gb: m.download_gb })}`),
       n ? h("div", { class: "mo-notes small" }, h("div", {}, "✓ ", n.plus), h("div", {}, "✗ ", n.minus)) : null,
-      h("div", { class: "small muted" }, ot ? t("mo_test", { c: ot.content, k: ot.keep, s: ot.sec }) : t("mo_untested")));
+      h("div", { class: "small muted" }, testText(m)));
   };
   const differs = plan?.assess && !selEq(sel, { ...planSel(plan), opinion: sel.opinion });
   box.replaceChildren(
@@ -6492,7 +6497,7 @@ function modelPicker() {
   const models = ms.map(m => ({ ...m, installed: false }));
   return h("div", { style: "margin-top:var(--sp-5)" },
     enginePicker(), modelsFolderNote(),
-    W.hw.accel === "cpu" ? h("div", { class: "note", style: "margin-bottom:var(--sp-3)" }, icon("info"), t("m_cpu_note")) : null,
+    W.hw.accel === "cpu" && !ms.find(m => m.key === W.jobs.assess)?.small ? h("div", { class: "note", style: "margin-bottom:var(--sp-3)" }, icon("info"), t("m_cpu_note")) : null,
     W.plan?.assess ? h("h3", { style: "margin:0 0 var(--sp-2)" }, t("lv_title")) : h("div", { class: "note" }, icon("alert"), h("span", {}, t(W.advice[W.engine]?.model ? "m_none_disk" : "m_none"))),
     W.plan?.assess ? jobsEditor({ models, plan: W.plan, sel: W.jobs, capGb: cap, mem: Math.round(W.hw.accel === "gpu" ? W.hw.vram_gb : W.hw.ram_gb),
       accel: W.hw.accel, onChange: next => { W.jobs = next; renderWizard(); } }) : null,
@@ -6503,7 +6508,7 @@ function modelPicker() {
       h("div", { class: "stack small", style: "margin-top:var(--sp-2)" }, ms.map(m => h("div", { class: "mo" + (m.fit === "no" || !m.disk_ok ? " off" : "") },
         h("div", { class: "row", style: "gap:var(--sp-2)" }, h("b", {}, m.name), h("span", { class: "muted" }, `${m.family} · ${m.license}`)),
         h("div", { class: "muted" }, `${!m.disk_ok ? t("fit_disk") : t("fit_" + m.fit)} · ${t("m_per_page", { t: fmtDur(m.sec_per_page) })} · ${t("m_download", { gb: m.download_gb })}`),
-        h("div", { class: "muted" }, m.our_test ? t("mo_test", { c: m.our_test.content, k: m.our_test.keep, s: m.our_test.sec }) : t("mo_untested")))))),
+        h("div", { class: "muted" }, testText(m)))))),
     h("div", { class: "row between", style: "margin-top:var(--sp-5)" }, btn(t("back"), { cls: "ghost", on: () => { W.step = "check"; renderWizard(); } }),
       btn(t("m_install"), { cls: "primary", icon: "download", disabled: !W.jobs.assess, on: () => {
         W.step = "places"; W.placesOv = null; renderWizard(); } })));

@@ -36,6 +36,9 @@ def try_package(program: str) -> None:
             raise SystemExit("PenPal does not find the Handschrift-Turbo in this package.")
         if not info["party"]:
             raise SystemExit("PenPal does not find the party model in this package.")
+        for of, said in (("penpal", "PenPal's parts"), ("turbo", "the Handschrift-Turbo")):  # LICENCES.txt (#314)
+            if of not in info["licences"]:
+                raise SystemExit(f"The licence texts of {said} are not in this package.")
         page = Path(tmp) / "page.png"
         im = Image.new("RGB", (1240, 1754), "white")
         ImageDraw.Draw(im).text((100, 150), LINE, fill="black", font_size=52)

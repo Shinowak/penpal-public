@@ -6,7 +6,7 @@ openpyxl==3.1.5         # Excel overview, .xlsx class lists – MIT
 xlrd==2.0.2             # old Excel class lists (.xls, e.g. school-administration exports) – BSD-3-Clause
 pypdfium2==5.14.0       # reading PDFs (curricula, scans) – Apache-2.0 / BSD-3-Clause
 Pillow                  # photos – MIT-CMU (HPND)
-pillow-heif==1.8.1      # iPhone photos (.heic) – BSD-3-Clause
+pi-heif==1.4.0          # iPhone photos (.heic), reading only – BSD-3-Clause, with libheif (LGPL-3.0); pillow-heif brings x265 (GPL)
 qrcode                  # QR code to practice material on the feedback sheet – BSD-3-Clause
 numpy                   # image checks (sharpness, handwriting features) – BSD-3-Clause
 cryptography            # encryption at rest, password-protected backups – Apache-2.0 / BSD-3-Clause

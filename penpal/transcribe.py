@@ -13,8 +13,8 @@ from PIL import ImageOps
 from . import ollama, vault
 
 try:  # iPhone photos (.heic)
-    import pillow_heif
-    pillow_heif.register_heif_opener()
+    import pi_heif
+    pi_heif.register_heif_opener()
 except Exception:  # pragma: no cover
     pass
 
