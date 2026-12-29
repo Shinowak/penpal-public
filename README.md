@@ -9,7 +9,9 @@
 PenPal reads photos of pupils' handwritten work and prepares the marking against your own marking scheme.<br>
 Everything runs on your own computer. **The AI proposes. You decide.**
 
-[**Download**](https://github.com/Shinowak/penpal-public/releases) · [Install](#install) · [What the AI does](#what-the-ai-does-and-what-you-do) · [Numbers](#what-we-measured) · [Data protection](#data-protection) · **English** · [Deutsch](README.de.md)
+<a href="#direct-download"><img src="docs/img/en-download.svg" alt="Download PenPal" width="380"></a>
+
+[Install](#install) · [What the AI does](#what-the-ai-does-and-what-you-do) · [Numbers](#what-we-measured) · [Data protection](#data-protection) · **English** · [Deutsch](README.de.md)
 
 ![Status: tester version](https://img.shields.io/badge/status-tester%20version-E08A00)
 ![Runs on this computer only](https://img.shields.io/badge/AI-runs%20locally-1A8F4A)
@@ -275,6 +277,23 @@ names, photos or texts**. For larger changes, talk to us in an issue first. Cont
 
 Good to read: [concept](docs/KONZEPT.md) · [interface rules](docs/DESIGN.md) · [decisions](docs/adr/) ·
 [terms](GLOSSARY.md) · [measurements of the models](docs/model-tests.md) (mostly German)
+
+## Direct download
+
+Click the button for your computer to start the download. You do not need a GitHub account.
+
+<div align="center">
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-Setup-0.1.0.exe"><img src="docs/img/en-download-windows.svg" alt="Download PenPal for Windows" width="380"></a>
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-0.1.0-macOS.dmg"><img src="docs/img/en-download-mac.svg" alt="Download PenPal for Mac" width="380"></a>
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-0.1.0-Linux.tar.gz"><img src="docs/img/en-download-linux.svg" alt="Download PenPal for Linux" width="380"></a>
+
+</div>
+
+**After that:** open the downloaded file. Windows and macOS warn at the first start. The [installation guide](docs/INSTALL.md)
+(German) says what to do.
 
 ## Licence
 

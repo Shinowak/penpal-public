@@ -9,7 +9,9 @@
 PenPal liest Fotos handschriftlicher Schülerarbeiten und bereitet die Bewertung nach deinem Erwartungshorizont vor.<br>
 Alles läuft auf deinem eigenen Computer. **Die KI schlägt vor. Du entscheidest.**
 
-[**Herunterladen**](https://github.com/Shinowak/penpal-public/releases) · [Installieren](#installieren) · [Was die KI tut](#was-die-ki-tut-und-was-du-tust) · [Zahlen](#was-wir-gemessen-haben) · [Datenschutz](#datenschutz) · [English](README.md) · **Deutsch**
+<a href="#direkt-herunterladen"><img src="docs/img/de-download.svg" alt="PenPal herunterladen" width="380"></a>
+
+[Installieren](#installieren) · [Was die KI tut](#was-die-ki-tut-und-was-du-tust) · [Zahlen](#was-wir-gemessen-haben) · [Datenschutz](#datenschutz) · [English](README.md) · **Deutsch**
 
 ![Stand: Tester-Version](https://img.shields.io/badge/Stand-Tester--Version-E08A00)
 ![Die KI läuft lokal](https://img.shields.io/badge/KI-l%C3%A4uft%20lokal-1A8F4A)
@@ -277,6 +279,23 @@ derselben Lizenz.
 
 Zum Weiterlesen: [Konzept](docs/KONZEPT.md) · [Regeln der Oberfläche](docs/DESIGN.md) · [Entscheidungen](docs/adr/) ·
 [Begriffe](GLOSSARY.md) · [Messungen der Modelle](docs/model-tests.md)
+
+## Direkt herunterladen
+
+Klick auf die Schaltfläche für deinen Computer, dann startet der Download. Ein GitHub-Konto brauchst du nicht.
+
+<div align="center">
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-Setup-0.1.0.exe"><img src="docs/img/de-download-windows.svg" alt="PenPal für Windows herunterladen" width="380"></a>
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-0.1.0-macOS.dmg"><img src="docs/img/de-download-mac.svg" alt="PenPal für Mac herunterladen" width="380"></a>
+
+<a href="https://github.com/Shinowak/penpal-public/releases/download/v0.1.0-test1/PenPal-0.1.0-Linux.tar.gz"><img src="docs/img/de-download-linux.svg" alt="PenPal für Linux herunterladen" width="380"></a>
+
+</div>
+
+**Danach:** Öffne die heruntergeladene Datei. Windows und macOS warnen beim ersten Start. Was dann zu tun ist, steht in der
+[Installationsanleitung](docs/INSTALL.md).
 
 ## Lizenz
 
