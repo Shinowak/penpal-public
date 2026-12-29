@@ -205,8 +205,9 @@ Du kannst Aufgaben auch aufteilen: ein Modell liest, ein anderes bewertet, ein d
 
 > [!NOTE]
 > **Auch mit einer kleineren Grafikkarte.** Das große Qwen 4 passt nicht in 8 GB. Magnitude verteilt es deshalb auf Grafikkarte, Arbeitsspeicher und
-> Festplatte. In unserem Test las und bewertete es so begrenzt nur gut ein Viertel langsamer als mit 16 GB, ohne eine unbrauchbare Antwort. Darum schlägt
-> die Einrichtung ab 8 GB Magnitude vor. Der Download ist mit 25 GB groß, und der allererste Start dauert einige Minuten.
+> Festplatte. In unserem Test las und bewertete es so begrenzt nur gut ein Viertel langsamer als mit 16 GB, ohne eine unbrauchbare Antwort. **Die Installer vom
+> 28. Dezember schlagen bei 8 bis 12 GB noch Ollama vor.** Wähle dort in der Einrichtung Magnitude und *Qwen 4 · 35B kompakt* selbst aus. Ab der nächsten
+> Version ist es die Empfehlung. Der Download ist mit 25 GB groß, und der allererste Start dauert einige Minuten.
 
 **Für Europäische Schulen** liest PenPal die amtlichen Bewertungskriterien aus dem offiziellen Lehrplan. **PenPal lernt sichtbar:**
 Änderst du Vorschläge öfter auf dieselbe Weise, schlägt es eine Regel vor. Du kannst sie lesen, ändern und löschen.
@@ -248,7 +249,7 @@ Du kannst Aufgaben auch aufteilen: ein Modell liest, ein anderes bewertet, ein d
 3. Beim ersten Start prüft PenPal deinen Computer, richtet die KI ein und erklärt jeden Schritt. Das Modell wird dabei einmalig heruntergeladen,
    je nach Computer etwa 3 bis 25 GB.
 
-| Dein Computer | Diesen KI-Motor schlägt die Einrichtung vor |
+| Dein Computer | Dieser KI-Motor passt am besten |
 |---|---|
 | Grafikkarte ab 8 GB mit 16 GB Arbeitsspeicher, Mac ab 24 GB | [Magnitude](https://magnitude.dev) |
 | Mac mit 16 GB, Laptop mit 16 GB ohne Grafikkarte (langsam) | [Ollama](https://ollama.com) |

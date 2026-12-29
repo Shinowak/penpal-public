@@ -204,8 +204,9 @@ You can also share out the work: one model reads, another assesses, a third give
 
 > [!NOTE]
 > **Also with a smaller graphics card.** The large Qwen 4 does not fit into 8 GB. Magnitude therefore spreads it over the graphics card, RAM and disk.
-> Limited like this, it read and assessed only a good quarter slower in our test than with 16 GB, without a single unusable answer. That is why the setup
-> suggests Magnitude from 8 GB. The download is large at 25 GB, and the very first start takes a few minutes.
+> Limited like this, it read and assessed only a good quarter slower in our test than with 16 GB, without a single unusable answer. **The installers of 28 December
+> still suggest Ollama for 8 to 12 GB.** Choose Magnitude and *Qwen 4 · 35B compact* yourself in the setup. From the next version on it is the
+> recommendation. The download is large at 25 GB, and the very first start takes a few minutes.
 
 **For European Schools** PenPal reads the official assessment criteria from the official syllabus. **PenPal learns visibly:** if you often
 change proposals in the same way, it suggests a rule. You can read, change and delete it.
@@ -247,7 +248,7 @@ change proposals in the same way, it suggests a rule. You can read, change and d
 3. On the first start PenPal checks your computer, sets up the AI and explains every step. The model is downloaded once, about 3 to 25 GB
    depending on your computer.
 
-| Your computer | AI engine the setup suggests |
+| Your computer | AI engine that suits it best |
 |---|---|
 | Graphics card with 8 GB or more and 16 GB of RAM, Mac with 24 GB or more | [Magnitude](https://magnitude.dev) |
 | Mac with 16 GB, laptop with 16 GB and no graphics card (slow) | [Ollama](https://ollama.com) |
