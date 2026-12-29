@@ -34,6 +34,16 @@ You are not alone: **40% of teachers across OECD education systems say that too 
 AI can take over much of the routine. But pupils' work is personal data of minors. It does not belong in just any chat on the
 internet. If you want to use AI for marking, you need a tool that keeps the work on your own computer. That is what PenPal is for.
 
+### What research shows, and what PenPal does about it
+
+| Finding | What PenPal does |
+|---|---|
+| **Marking takes a lot of time, and it is growing.** On average it is 9% of working time. Since 2018 it has grown in 16 education systems and fallen in only 6. ([OECD, TALIS 2024](https://www.oecd.org/en/publications/results-from-talis-2024_90df6235-en/full-report/the-demands-of-teaching_0e941e2f.html)) | The computer does the transcribing, ticking off and first draft, even while you are teaching. |
+| **Papers further down the pile get lower marks on average.** More than 30 million grading records of a large university show it: fewer points and less polite comments. ([Pei, Wang & Li, 2023](https://conference2023.eaamo.org/papers/EAAMO23_paper_118.pdf)) | Every paper is checked against the same list of expectations, the first like the last. *Check consistency* shows you the outliers. |
+| **Good feedback works, mere praise or punishment much less so.** Across 435 studies the effect is medium (d = 0.48). For feedback rich in information it is twice as large (0.99), for praise or punishment half as large (0.24). ([Wisniewski, Zierer & Hattie, 2020](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full)) | The draft gives reasons for every task, with strengths and next steps. |
+
+*These studies did not examine PenPal. They show where help with marking pays off.*
+
 | | |
 |---|---|
 | 🔒 **Stays with you** | The AI runs on your computer. No cloud, no account, no usage statistics. |
@@ -84,12 +94,16 @@ Your first impression counts too: you note it **before** you see the proposal, s
 | **97%** | of 300 important pieces of content (figures, terms, statements) on 25 handwritten pages were read correctly |
 | **84%** | of 180 single judgements were the same as in a reference marked by hand, **98%** at most one step apart |
 | **67%** | of 79 assessed tasks were at most one point away from the confirmed points, 35% exactly the same |
+| **½ point** | is the average difference when the AI assesses the same answer twice (16 answers, tasks worth 8 and 10 points) |
+| **26 minutes** | until 50 handwritten pages have been read, even with an 8 GB graphics card (simulated, Magnitude, 31 s per page) |
+| **over 2,000** | automatic checks run on every change to the program before it is accepted |
+| **450** | single judgements add up for 25 papers when four tasks have 18 expectations per paper. PenPal lays out each one with its reason. |
 
-The third row is the reason why you confirm every proposal: it is a good starting point, not a finished result.
+The 67% row is the reason why you confirm every proposal: it is a good starting point, not a finished result.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/en-time-dark.svg">
-  <img src="docs/img/en-time.svg" alt="Computing time of the AI for 25 pupils with 2 pages and 2 tasks each: graphics card with Magnitude 39 minutes, graphics card with Ollama and a large model 4 hours 38 minutes, computer with 8 GB and no graphics card 3 hours 50 minutes" width="900">
+  <img src="docs/img/en-time.svg" alt="Computing time of the AI for 25 pupils with 2 pages and 2 tasks each: graphics card with 16 GB and Magnitude 44 minutes, graphics card with 8 GB and Magnitude 56 minutes, graphics card with Ollama and a large model 4 hours 38 minutes, computer with 8 GB and no graphics card 3 hours 50 minutes" width="900">
 </picture>
 
 This is time the computer works, not you. You can start the class in the afternoon and check finished proposals while the others are
@@ -105,9 +119,13 @@ papers as usual and some with PenPal. We would love to hear your times as [feedb
 
 - **Reading:** 25 pages from three subjects, model Qwen 3.8 27B. **Judgements:** a Year 7 biology test, 10 pupils, the same model.
   **Points:** the same test, 79 assessed tasks. The confirmed points started as proposals of this model, which favours the result.
+- **Assessed twice:** Qwen 4 35B in its compact version, 0.53 points difference on average. When the AI is also given other confirmed papers
+  as a standard, it is 0.72. **450 judgements:** projected from the biology test (180 judgements for 10 pupils).
 - **Times:** a computer with an AMD Radeon RX 6800 (16 GB) on Linux, one run with 8 assessments for each setup. Magnitude: Qwen 4 35B in
-  its compact version, 18 s per page and 29 s per task. Ollama: Qwen 3.8 27B, 39 s and 295 s.
-- **8 GB:** simulated on a throttled desktop computer, Qwen 3.5 2B, 210 s per page and 55 to 77 s per task. A real laptop is probably
+  its compact version, 23 s per page and 30 s per task. Ollama: Qwen 3.8 27B, 39 s and 295 s.
+- **Graphics card with 8 GB:** simulated by letting Magnitude use only 7 GB of graphics memory and 10 GB of RAM on the RX 6800: 31 s and 36 s.
+  A real 8 GB card is usually slower. With 6 GB the model did not start.
+- **8 GB of memory, no graphics card:** simulated on a throttled desktop computer, Qwen 3.5 2B, 210 s per page and 55 to 77 s per task. A real laptop is probably
   slower. The small model also reads less accurately.
 - **Not included** are loading, sorting and writing the overall feedback.
 - The samples are small. All measurements, including the unfavourable ones: [`docs/model-tests.md`](docs/model-tests.md) (German).
@@ -146,7 +164,7 @@ usual and can end it at any time. Next to the controls, a **?** explains what th
 | You choose | Options |
 |---|---|
 | **Standard** | Your own guidance, strictness (generous, normal, strict), tone of the feedback (encouraging, neutral, direct) |
-| **Grading scale** | European Schools (A–FX, 0–10), German grades 1–6, 0–15 points, decimal grades, percent or your own scale |
+| **Grading scale** | 15 ready-made scales: European Schools (A–FX, 0–10), German grades 1–6, 0–15 points, decimal grades, percent or your own scale |
 | **Thoroughness** | How long the AI thinks, for all tasks or only for the difficult ones |
 | **Second opinion** | A second AI model assesses independently and shows where it judges differently (off at first) |
 | **Pace** | Step by step, or *Quick marking*: reading, sorting and assessing in one go |
@@ -162,6 +180,32 @@ usual and can end it at any time. Next to the controls, a **?** explains what th
 <img src="docs/img/en-models.webp" alt="Change the AI model: one model for everything or several, with the second opinion and the model for the assistant" width="900">
 <img src="docs/img/en-settings.webp" alt="Settings: AI model, appearance, size, colours and how PenPal reads" width="900">
 </details>
+
+### The models in brief
+
+A *model* is the AI itself, the *engine* is the program that runs it. All models in PenPal have an open licence, cost nothing and work
+without internet once downloaded. We compared eleven of them on real handwritten pages. The most important ones:
+
+| Model | What for | Content read correctly | Time per page | Needs |
+|---|---|---:|---:|---|
+| **Qwen 4 · 35B compact** (Alibaba) | The fast all-rounder with Magnitude, 30 s per task | 94% ¹ | 23 s | Graphics card from 8 GB **and** 16 GB of RAM, or a Mac from 24 GB |
+| **Qwen 3.8 · 27B compact** (Alibaba) | The strictest and most consistent judgement: 84% like the reference | 97% | 39 s | Graphics card with 16 GB |
+| **Qwen 3.5 · 9B** (Alibaba) | The best reader. Also keeps most of the pupils' mistakes (60%). Judges more generously (70%). | 98% | 37 s | Graphics card with 12 GB |
+| **Gemma 4 · 12B** (Google) | A quick reader where language is not assessed | 95% | 26 s | Graphics card with 10 GB |
+| **Qwen 3.5 · 4B** (Alibaba) | A solid reader for smaller graphics cards | 94% | 29 s | Graphics card with 8 GB |
+| **Ministral 3 · 8B** (Mistral, France) | The fastest, but reads less accurately | 91% | 16 s | Graphics card with 10 GB |
+| **Qwen 3.5 · 2B** (Alibaba) | A stopgap for weak computers, points only as a rough starting point | 84% ² | 210 s without a graphics card | 8 GB of memory |
+| **gpt-oss · 20B** (OpenAI) | Only for talking to the assistant, cannot read photos | – | – | Graphics card with 16 GB |
+
+<sub>Times with an AMD Radeon RX 6800 (16 GB) unless stated otherwise. ¹ Measured differently: how closely the text on four pages matches the checked version.
+It cannot be compared with the other percentages. ² Share of the words on six especially untidy pages. All values: [`docs/model-tests.md`](docs/model-tests.md) (German).</sub>
+
+You can also share out the work: one model reads, another assesses, a third gives the second opinion.
+
+> [!NOTE]
+> **Also with a smaller graphics card.** The large Qwen 4 does not fit into 8 GB. Magnitude therefore spreads it over the graphics card, RAM and disk.
+> Limited like this, it read and assessed only a good quarter slower in our test than with 16 GB, without a single unusable answer. That is why the setup
+> suggests Magnitude from 8 GB. The download is large at 25 GB, and the very first start takes a few minutes.
 
 **For European Schools** PenPal reads the official assessment criteria from the official syllabus. **PenPal learns visibly:** if you often
 change proposals in the same way, it suggests a rule. You can read, change and delete it.
@@ -192,7 +236,7 @@ change proposals in the same way, it suggests a rule. You can read, change and d
 |---|---|
 | **While reading, the AI silently corrects many spelling mistakes**, 24 of 33 in a small measurement of our own. | You judge the language of handwritten work from the photo. PenPal points this out. Typed work is not affected. |
 | **It does not read without mistakes.** | Checking the texts is a step of its own, with the photo next to it. |
-| **Not every computer is fast enough.** Without a graphics card one page can take several minutes. | Allow for computing time. With 8 GB only a small model fits. The points it suggests are only a rough starting point. |
+| **Not every computer is fast enough.** Without a graphics card one page can take several minutes. | Allow for computing time. With 8 GB of memory and no graphics card only a small model fits. The points it suggests are only a rough starting point. |
 | **It is a tester version.** So far PenPal is used on Linux with an AMD graphics card. | The packages for Windows and macOS are tried automatically when they are built. On real Windows and Mac computers and with NVIDIA cards PenPal has **not been tested yet**. Your feedback helps. |
 
 ## Install
@@ -205,8 +249,8 @@ change proposals in the same way, it suggests a rule. You can read, change and d
 
 | Your computer | AI engine the setup suggests |
 |---|---|
-| Graphics card with 16 GB or more, Mac with 24 GB or more | [Magnitude](https://magnitude.dev) |
-| Graphics card with 8 to 12 GB, Mac with 16 GB, laptop with 16 GB (slow) | [Ollama](https://ollama.com) |
+| Graphics card with 8 GB or more and 16 GB of RAM, Mac with 24 GB or more | [Magnitude](https://magnitude.dev) |
+| Mac with 16 GB, laptop with 16 GB and no graphics card (slow) | [Ollama](https://ollama.com) |
 | 8 GB of memory without a graphics card, Mac with 8 GB, graphics card with 6 GB | [Ollama](https://ollama.com) with a small model (with limits, see above) |
 
 [Strata](https://github.com/Niko1221/Strata) can be chosen as an experimental third engine. Macs need an Apple chip (M1 or newer).

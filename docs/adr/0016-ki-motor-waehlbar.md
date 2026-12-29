@@ -14,3 +14,7 @@ Messwerte: `docs/model-tests.md`. (2026-12-20, #205, #208, #209)
 Nachtrag 2026-12-23 (Lehrkraft, #308): Die Einrichtung empfiehlt den Motor nach dem Computer: Magnitude, wo ein damit getestetes
 Qwen 4 in den schnellen Speicher passt (auch unter Windows und auf dem Mac, obwohl dort noch nicht erprobt), sonst Ollama. Sie nennt den
 Grund, was gemessen und was geschätzt ist, und was noch nicht erprobt ist. Jede Wahl lässt sich später ändern, auch nach einem Fehler.
+
+Nachtrag 2026-12-29 (Lehrkraft, #322): Magnitude auch ab 8 GB Grafikspeicher und 16 GB Arbeitsspeicher. Es verteilt Qwen 4 auf
+Grafikkarte, Arbeitsspeicher und Festplatte; mit auf 8 GB begrenztem Grafikspeicher gemessen, mit 6 GB startete es nicht. Darunter,
+auf Macs mit weniger als 24 GB und ohne Grafikkarte bleibt es bei Ollama, weil dafür Messungen fehlen.

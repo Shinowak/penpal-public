@@ -4,16 +4,19 @@ in docs/model-tests.md. Only the AI's time: the teacher's time was never measure
 from pathlib import Path
 
 PUPILS, PAGES, TASKS = 25, 2, 2
-# seconds per page and per assessed task, docs/model-tests.md: "KI-Motoren im Vergleich" and "Kleine Modelle für 8 GB"
-SETUPS = [("magnitude", 18, 29), ("ollama", 39, 295), ("small", 210, 66)]  # small: 55–77 s, the middle
+# seconds per page and per assessed task, docs/model-tests.md: "Magnitude mit weniger Grafikspeicher",
+# "KI-Motoren im Vergleich" and "Kleine Modelle für 8 GB"
+SETUPS = [("magnitude", 23, 30), ("magnitude8", 31, 36), ("ollama", 39, 295), ("small", 210, 66)]  # small: 55–77 s, the middle
 WORDS = {
     "en": {"title": "How long the AI works for one class", "read": "Reading", "assess": "Assessing",
            "sub": f"{PUPILS} pupils, {PAGES} pages and {TASKS} tasks each · calculated from measured times",
            "magnitude": ("Graphics card, 16 GB", "Magnitude"), "ollama": ("Graphics card, 16 GB", "Ollama, large model"),
+           "magnitude8": ("Graphics card, 8 GB", "Magnitude · simulated"),
            "small": ("8 GB of memory, no graphics card", "Ollama, small model · simulated"), "h": "h", "min": "min"},
     "de": {"title": "So lange arbeitet die KI für eine Klasse", "read": "Lesen", "assess": "Bewerten",
            "sub": f"{PUPILS} Personen, je {PAGES} Seiten und {TASKS} Aufgaben · berechnet aus gemessenen Zeiten",
            "magnitude": ("Grafikkarte, 16 GB", "Magnitude"), "ollama": ("Grafikkarte, 16 GB", "Ollama, großes Modell"),
+           "magnitude8": ("Grafikkarte, 8 GB", "Magnitude · nachgestellt"),
            "small": ("8 GB Speicher, keine Grafikkarte", "Ollama, kleines Modell · nachgestellt"), "h": "Std.", "min": "Min."},
 }
 THEMES = {"": ("#ffffff", "#191919", "#666666", "#e4e4e4", "#257de0", "#f47230"),

@@ -80,9 +80,22 @@ def proposed(hw):
 def test_magnitude_is_proposed_where_the_model_we_tested_with_it_fits():
     assert proposed(computer("gpu", 16)) == ["magnitude"]
     assert proposed(computer("apple", 24, os="mac")) == ["magnitude"]
-    assert proposed(computer("gpu", 12)) == ["ollama"]
     assert proposed(computer("apple", 16, os="mac")) == ["ollama"]
     assert proposed(computer("cpu", 0, ram=16)) == ["ollama"]
+
+
+@pytest.mark.parametrize("vram, ram, engine", [(8, 16, "magnitude"), (7.8, 15.4, "magnitude"), (12, 32, "magnitude"),
+                                              (6, 32, "ollama"), (8, 12, "ollama")])
+def test_magnitude_is_proposed_from_8_gb_of_graphics_memory_with_16_gb_of_ram(vram, ram, engine):
+    """It spreads Qwen 4 over the card, RAM and disk: measured with 8 GB; with 6 GB it did not start (#322)."""
+    assert proposed(computer("gpu", vram, ram=ram)) == [engine]
+
+
+def test_a_spread_model_names_its_own_measured_time_and_reason():
+    a = catalog.engine_advice(computer("gpu", 8, ram=16), "de")["magnitude"]
+    assert (a["model"], a["sec_per_page"], a["from_measured"], a["spread"]) == ("Qwen 4 · 35B kompakt", 31, True, True)
+    assert catalog.engine_advice(computer("gpu", 16))["magnitude"]["spread"] is False
+    assert "pl_assess_spread" in [r["key"] for r in catalog.plan(computer("gpu", 8, ram=16), "magnitude")["reasons"]["assess"]]
 
 
 def test_nothing_is_proposed_where_no_model_runs():

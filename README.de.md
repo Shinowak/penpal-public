@@ -35,6 +35,16 @@ KI kann hier viel Routine abnehmen. Aber Schülerarbeiten sind personenbezogene 
 irgendeinen Chat im Internet. Wer KI beim Korrigieren nutzen will, braucht deshalb ein Werkzeug, bei dem die Arbeiten den
 eigenen Computer nicht verlassen. Dafür ist PenPal da.
 
+### Was die Forschung zeigt, und was PenPal daraus macht
+
+| Befund | Was PenPal dafür tut |
+|---|---|
+| **Korrigieren kostet viel Zeit, und es wird mehr.** Im Schnitt sind es 9 % der Arbeitszeit. Seit 2018 ist der Aufwand in 16 Bildungssystemen gestiegen, nur in 6 gesunken. ([OECD, TALIS 2024](https://www.oecd.org/en/publications/results-from-talis-2024_90df6235-en/full-report/the-demands-of-teaching_0e941e2f.html)) | Das Abschreiben, Abhaken und erste Formulieren erledigt der Computer, auch während du unterrichtest. |
+| **Wer später im Stapel liegt, wird im Schnitt schlechter bewertet.** Das zeigen über 30 Millionen Bewertungen einer großen Universität: weniger Punkte und unfreundlichere Kommentare. ([Pei, Wang & Li, 2023](https://conference2023.eaamo.org/papers/EAAMO23_paper_118.pdf)) | Jede Arbeit wird gegen dieselbe Liste von Erwartungen geprüft, die erste wie die letzte. *Einheitlichkeit prüfen* zeigt dir Ausreißer. |
+| **Gute Rückmeldung wirkt, bloßes Lob oder Strafe viel weniger.** Über 435 Studien ist der Effekt mittelgroß (d = 0,48). Bei Rückmeldung mit viel Information ist er doppelt so groß (0,99), bei Lob oder Strafe nur halb so groß (0,24). ([Wisniewski, Zierer & Hattie, 2020](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.03087/full)) | Der Entwurf nennt zu jeder Aufgabe eine Begründung, dazu Stärken und nächste Schritte. |
+
+*Diese Studien haben PenPal nicht untersucht. Sie zeigen, wo beim Korrigieren Hilfe lohnt.*
+
 | | |
 |---|---|
 | 🔒 **Bleibt bei dir** | Die KI läuft auf deinem Computer. Keine Cloud, kein Konto, keine Nutzungsstatistik. |
@@ -85,12 +95,16 @@ Dabei zählt auch dein erster Eindruck: Du hältst ihn fest, **bevor** du den Vo
 | **97&nbsp;%** | der 300 wichtigen Inhalte (Zahlen, Fachbegriffe, Aussagen) auf 25 handschriftlichen Seiten richtig gelesen |
 | **84&nbsp;%** | von 180 Einzelurteilen gleich wie eine von Hand erstellte Vergleichsbewertung, **98&nbsp;%** höchstens eine Stufe daneben |
 | **67&nbsp;%** | von 79 bewerteten Aufgaben höchstens einen Punkt neben den bestätigten Punkten, 35&nbsp;% genau gleich |
+| **½ Punkt** | Unterschied im Mittel, wenn die KI dieselbe Antwort zweimal bewertet (16 Antworten, Aufgaben mit 8 und 10 Punkten) |
+| **26 Minuten** | bis 50 handschriftliche Seiten gelesen sind, schon mit einer Grafikkarte mit 8&nbsp;GB (nachgestellt, Magnitude, 31 s je Seite) |
+| **über 2.000** | automatische Prüfungen durchläuft jede Änderung am Programm, bevor sie übernommen wird |
+| **450** | Einzelurteile kommen bei 25 Arbeiten zusammen, wenn vier Aufgaben je Arbeit 18 Erwartungen haben. PenPal legt dir jedes mit Begründung vor. |
 
-Die dritte Zeile ist der Grund, warum du jeden Vorschlag bestätigst: Er ist ein guter Ausgangspunkt, aber kein fertiges Ergebnis.
+Die Zeile mit den 67&nbsp;% ist der Grund, warum du jeden Vorschlag bestätigst: Er ist ein guter Ausgangspunkt, aber kein fertiges Ergebnis.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/de-time-dark.svg">
-  <img src="docs/img/de-time.svg" alt="Rechenzeit der KI für 25 Personen mit je 2 Seiten und 2 Aufgaben: Grafikkarte mit Magnitude 39 Minuten, Grafikkarte mit Ollama und großem Modell 4 Stunden 38 Minuten, Computer mit 8 GB ohne Grafikkarte 3 Stunden 50 Minuten" width="900">
+  <img src="docs/img/de-time.svg" alt="Rechenzeit der KI für 25 Personen mit je 2 Seiten und 2 Aufgaben: Grafikkarte mit 16 GB und Magnitude 44 Minuten, Grafikkarte mit 8 GB und Magnitude 56 Minuten, Grafikkarte mit Ollama und großem Modell 4 Stunden 38 Minuten, Computer mit 8 GB ohne Grafikkarte 3 Stunden 50 Minuten" width="900">
 </picture>
 
 Diese Zeit arbeitet der Computer, nicht du. Du kannst die Klasse nachmittags starten und fertige Vorschläge schon prüfen, während die
@@ -106,9 +120,13 @@ gewohnt, einige mit PenPal. Über deine Zeiten freuen wir uns als [Rückmeldung]
 
 - **Lesen:** 25 Seiten aus drei Fächern, Modell Qwen 3.8 27B. **Urteile:** Biologiearbeit einer 7. Klasse, 10 Personen, dasselbe
   Modell. **Punkte:** dieselbe Arbeit, 79 bewertete Aufgaben. Die bestätigten Punkte begannen als Vorschläge dieses Modells, das begünstigt das Ergebnis.
+- **Zweimal bewertet:** Qwen 4 35B in der kompakten Fassung, im Mittel 0,53 Punkte Unterschied. Bekommt die KI andere bestätigte Arbeiten als
+  Maßstab dazu, sind es 0,72. **450 Urteile:** hochgerechnet aus der Biologiearbeit (180 Urteile bei 10 Personen).
 - **Zeiten:** Computer mit AMD Radeon RX 6800 (16 GB) unter Linux, je Einstellung ein Durchlauf mit 8 Bewertungen. Magnitude: Qwen 4 35B
-  in der kompakten Fassung, 18 s je Seite und 29 s je Aufgabe. Ollama: Qwen 3.8 27B, 39 s und 295 s.
-- **8 GB:** auf einem gedrosselten Desktop-Computer nachgestellt, Qwen 3.5 2B, 210 s je Seite und 55 bis 77 s je Aufgabe. Ein echter Laptop
+  in der kompakten Fassung, 23 s je Seite und 30 s je Aufgabe. Ollama: Qwen 3.8 27B, 39 s und 295 s.
+- **Grafikkarte mit 8 GB:** nachgestellt, indem Magnitude auf der RX 6800 nur 7 GB Grafik- und 10 GB Arbeitsspeicher nutzen durfte: 31 s und 36 s.
+  Eine echte 8-GB-Karte rechnet meist langsamer. Mit 6 GB startete das Modell nicht.
+- **8 GB Arbeitsspeicher ohne Grafikkarte:** auf einem gedrosselten Desktop-Computer nachgestellt, Qwen 3.5 2B, 210 s je Seite und 55 bis 77 s je Aufgabe. Ein echter Laptop
   ist vermutlich langsamer. Das kleine Modell liest auch ungenauer.
 - **Nicht enthalten** sind Laden, Zuordnen und das Schreiben der Gesamtrückmeldung.
 - Die Stichproben sind klein. Alle Messungen, auch die ungünstigen: [`docs/model-tests.md`](docs/model-tests.md).
@@ -147,7 +165,7 @@ Du arbeitest dabei ganz normal und kannst es jederzeit beenden. Neben den Bedien
 | Du bestimmst | Möglichkeiten |
 |---|---|
 | **Maßstab** | Eigene Vorgaben, Strenge (großzügig, normal, streng), Ton der Rückmeldung (ermutigend, sachlich, direkt) |
-| **Notenskala** | Europäische Schulen (A–FX, 0–10), deutsche Noten 1–6, 0–15 Punkte, Dezimalnoten, Prozent oder deine eigene Skala |
+| **Notenskala** | 15 fertige Skalen: Europäische Schulen (A–FX, 0–10), deutsche Noten 1–6, 0–15 Punkte, Dezimalnoten, Prozent oder deine eigene Skala |
 | **Gründlichkeit** | Wie lange die KI nachdenkt, für alle Aufgaben oder nur für die schwierigen |
 | **Zweite Meinung** | Ein zweites KI-Modell bewertet unabhängig und zeigt, wo es anders urteilt (zunächst aus) |
 | **Tempo** | Schritt für Schritt oder als *Schnellkorrektur*: lesen, zuordnen und bewerten in einem Durchgang |
@@ -163,6 +181,32 @@ Du arbeitest dabei ganz normal und kannst es jederzeit beenden. Neben den Bedien
 <img src="docs/img/de-models.webp" alt="KI-Modell wechseln: ein Modell für alles oder mehrere, dazu die zweite Meinung und das Modell für den Assistenten" width="900">
 <img src="docs/img/de-settings.webp" alt="Einstellungen: KI-Modell, Darstellung, Größe, Farben und wie PenPal liest" width="900">
 </details>
+
+### Die Modelle kurz vorgestellt
+
+Ein *Modell* ist die eigentliche KI, der *Motor* das Programm, das sie ausführt. Alle Modelle in PenPal haben eine offene Lizenz, kosten
+nichts und laufen nach dem Herunterladen ohne Internet. Elf haben wir an echten handschriftlichen Seiten verglichen. Die wichtigsten:
+
+| Modell | Wofür | Inhalt richtig gelesen | Zeit je Seite | Braucht |
+|---|---|---:|---:|---|
+| **Qwen 4 · 35B kompakt** (Alibaba) | Der schnelle Allrounder mit Magnitude, 30 s je Aufgabe | 94&nbsp;% ¹ | 23 s | Grafikkarte ab 8&nbsp;GB **und** 16&nbsp;GB Arbeitsspeicher, oder Mac ab 24&nbsp;GB |
+| **Qwen 3.8 · 27B kompakt** (Alibaba) | Das strengste und einheitlichste Urteil: 84&nbsp;% wie die Vergleichsbewertung | 97&nbsp;% | 39 s | Grafikkarte mit 16&nbsp;GB |
+| **Qwen 3.5 · 9B** (Alibaba) | Der beste Leser. Lässt auch die meisten Schülerfehler stehen (60&nbsp;%). Urteilt großzügiger (70&nbsp;%). | 98&nbsp;% | 37 s | Grafikkarte mit 12&nbsp;GB |
+| **Gemma 4 · 12B** (Google) | Zügiger Leser, wenn Sprache nicht bewertet wird | 95&nbsp;% | 26 s | Grafikkarte mit 10&nbsp;GB |
+| **Qwen 3.5 · 4B** (Alibaba) | Solider Leser für kleinere Grafikkarten | 94&nbsp;% | 29 s | Grafikkarte mit 8&nbsp;GB |
+| **Ministral 3 · 8B** (Mistral, Frankreich) | Der Schnellste, liest dafür ungenauer | 91&nbsp;% | 16 s | Grafikkarte mit 10&nbsp;GB |
+| **Qwen 3.5 · 2B** (Alibaba) | Notlösung für schwache Computer, Punkte nur als grober Anhaltspunkt | 84&nbsp;% ² | 210 s ohne Grafikkarte | 8&nbsp;GB Arbeitsspeicher |
+| **gpt-oss · 20B** (OpenAI) | Nur für Gespräche mit dem Assistenten, kann keine Fotos lesen | – | – | Grafikkarte mit 16&nbsp;GB |
+
+<sub>Zeiten mit einer AMD Radeon RX 6800 (16 GB), wo nichts anderes steht. ¹ Anders gemessen: So weit stimmt der Text auf vier Seiten mit der geprüften Fassung überein.
+Mit den anderen Prozentwerten ist das nicht vergleichbar. ² Anteil der Wörter auf sechs besonders unsauberen Seiten. Alle Werte: [`docs/model-tests.md`](docs/model-tests.md).</sub>
+
+Du kannst Aufgaben auch aufteilen: ein Modell liest, ein anderes bewertet, ein drittes gibt die zweite Meinung.
+
+> [!NOTE]
+> **Auch mit einer kleineren Grafikkarte.** Das große Qwen 4 passt nicht in 8 GB. Magnitude verteilt es deshalb auf Grafikkarte, Arbeitsspeicher und
+> Festplatte. In unserem Test las und bewertete es so begrenzt nur gut ein Viertel langsamer als mit 16 GB, ohne eine unbrauchbare Antwort. Darum schlägt
+> die Einrichtung ab 8 GB Magnitude vor. Der Download ist mit 25 GB groß, und der allererste Start dauert einige Minuten.
 
 **Für Europäische Schulen** liest PenPal die amtlichen Bewertungskriterien aus dem offiziellen Lehrplan. **PenPal lernt sichtbar:**
 Änderst du Vorschläge öfter auf dieselbe Weise, schlägt es eine Regel vor. Du kannst sie lesen, ändern und löschen.
@@ -193,7 +237,7 @@ Du arbeitest dabei ganz normal und kannst es jederzeit beenden. Neben den Bedien
 |---|---|
 | **Die KI verbessert beim Lesen viele Rechtschreibfehler still**, 24 von 33 in einer kleinen eigenen Messung. | Sprache in Handschrift beurteilst du am Foto. PenPal weist darauf hin. Getippte Arbeiten sind nicht betroffen. |
 | **Sie liest nicht fehlerfrei.** | Das Prüfen der Texte ist ein eigener Schritt, mit dem Foto daneben. |
-| **Nicht jeder Computer ist schnell genug.** Ohne Grafikkarte kann eine Seite mehrere Minuten dauern. | Plane Rechenzeit ein. Mit 8 GB passt nur ein kleines Modell. Seine Punktvorschläge sind nur ein grober Anhaltspunkt. |
+| **Nicht jeder Computer ist schnell genug.** Ohne Grafikkarte kann eine Seite mehrere Minuten dauern. | Plane Rechenzeit ein. Mit 8 GB Arbeitsspeicher und ohne Grafikkarte passt nur ein kleines Modell. Seine Punktvorschläge sind nur ein grober Anhaltspunkt. |
 | **Es ist eine Tester-Version.** Benutzt wird PenPal bisher unter Linux mit einer AMD-Grafikkarte. | Die Pakete für Windows und macOS werden beim Bauen automatisch ausprobiert. Auf echten Windows- und Mac-Computern und mit NVIDIA-Karten ist PenPal **noch nicht getestet**. Deine Rückmeldung hilft. |
 
 ## Installieren
@@ -206,8 +250,8 @@ Du arbeitest dabei ganz normal und kannst es jederzeit beenden. Neben den Bedien
 
 | Dein Computer | Diesen KI-Motor schlägt die Einrichtung vor |
 |---|---|
-| Grafikkarte ab 16 GB, Mac ab 24 GB | [Magnitude](https://magnitude.dev) |
-| Grafikkarte mit 8 bis 12 GB, Mac mit 16 GB, Laptop mit 16 GB (langsam) | [Ollama](https://ollama.com) |
+| Grafikkarte ab 8 GB mit 16 GB Arbeitsspeicher, Mac ab 24 GB | [Magnitude](https://magnitude.dev) |
+| Mac mit 16 GB, Laptop mit 16 GB ohne Grafikkarte (langsam) | [Ollama](https://ollama.com) |
 | 8 GB Arbeitsspeicher ohne Grafikkarte, Mac mit 8 GB, Grafikkarte mit 6 GB | [Ollama](https://ollama.com) mit einem kleinen Modell (mit Grenzen, siehe oben) |
 
 [Strata](https://github.com/Niko1221/Strata) lässt sich als dritter, experimenteller KI-Motor wählen. Macs brauchen einen Apple-Chip (M1 oder neuer).

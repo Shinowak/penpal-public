@@ -1021,6 +1021,7 @@ const en = {
   
   
   pl_assess_fast: "{m} assesses and writes feedback: the strongest model that fits completely into the fast memory here (about {s} s per page).",
+  pl_assess_spread: "{m} assesses and writes feedback: the AI engine spreads it over the graphics card, RAM and disk (about {s} s per page).",
   pl_assess_ok: "{m} assesses and writes feedback: it only just fits – a small part runs on the processor (about {s} s per page).",
   pl_assess_slow: "No model fits into fast graphics memory here – {m} runs on the processor (about {s} s per page).",
   
@@ -2158,6 +2159,7 @@ const de = {
   
   
   pl_assess_fast: "{m} bewertet und schreibt Rückmeldungen: das stärkste Modell, das hier vollständig in den schnellen Speicher passt (etwa {s} s pro Seite).",
+  pl_assess_spread: "{m} bewertet und schreibt Rückmeldungen: Der KI-Motor verteilt es auf Grafikkarte, Arbeitsspeicher und Festplatte (etwa {s} s pro Seite).",
   pl_assess_ok: "{m} bewertet und schreibt Rückmeldungen: Es passt nur knapp – ein kleiner Teil läuft auf dem Prozessor (etwa {s} s pro Seite).",
   pl_assess_slow: "Hier passt kein Modell in einen schnellen Grafikspeicher – {m} läuft auf dem Prozessor (etwa {s} s pro Seite).",
   

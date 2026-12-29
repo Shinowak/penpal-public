@@ -243,6 +243,9 @@ MODELS += [
         "quality": 4.8,
         "tested": True,
         "page_sec": 18,
+        # Magnitude spreads it over graphics card, RAM and disk: measured with 8 GB of graphics memory and 12 GB of RAM for
+        # the program (29 Dec 2026, #322); with 6 GB it did not start. A little below 8 and 16 GB: computers report less.
+        "spread": {"vram_gb": 7.5, "ram_gb": 15, "page_sec": 31},
     },
     {
         "key": "qwen4-35b-l",
@@ -464,6 +467,10 @@ def assess(model: dict, hw: dict) -> dict:
         tight = fit == "no" and hw.get("accel") != "gpu" and need <= b["fast_gb"] + b["slow_gb"] + SMALL_ROOM
         chip = "apple" if hw.get("accel") == "apple" else "gpu" if fit == "fast" else "cpu"
         return {"fit": "slow" if tight or fit == "ok" else fit, "disk_ok": disk_ok, "sec_per_page": model["small"]["sec"][chip], "tight": tight}
+    spread = model.get("spread")
+    if spread and fit != "fast" and hw.get("accel") == "gpu" and float(hw.get("vram_gb") or 0) >= spread["vram_gb"] \
+            and float(hw.get("ram_gb") or 0) >= spread["ram_gb"]:
+        return {"fit": "ok", "disk_ok": disk_ok, "sec_per_page": spread["page_sec"], "spread_here": True}
     sec = _estimate(model, hw, fit)
     measured, scale = model.get("our_test"), 1.0
     if not measured and model.get("like") in BY_KEY:  # untested variant of a measured model: scale by its size
@@ -525,8 +532,8 @@ def engine_advice(hw: dict, lang: str | None = None) -> dict:
     """What each AI engine can do on THIS computer, for the teacher's choice in the setup (#308): the model it would
     assess with (None: none runs well here), its download, the time to expect per page – worked out from our own
     measurement or only estimated – and whether PenPal was tried with it on this kind of computer.
-    Recommended (the teacher's rule, 2026-12-23): Magnitude where the model we tested with it fits into the fast memory,
-    otherwise Ollama."""
+    Recommended (the teacher's rule, 2026-12-23 and 2026-12-29): Magnitude where the model we tested with it fits into the
+    fast memory or was measured spread over graphics card and RAM ("spread", #322), otherwise Ollama."""
     from . import engines
     out, hw = {}, hw | {"disk_free_gb": 10_000}  # room on the disk is the folder's matter: the setup asks for another one
     linux, vendor = hw.get("os") == "linux", (hw.get("best_gpu") or {}).get("vendor")
@@ -536,7 +543,8 @@ def engine_advice(hw: dict, lang: str | None = None) -> dict:
         out[engine] = {"recommended": False, "model": m and m["name"], "download_gb": m and m["download_gb"],
                        "sec_per_page": m and m["sec_per_page"],
                        "from_measured": bool(m and m["fit"] in ("fast", "ok") and hw.get("accel") != "apple" and (_measured(m) or m.get("page_sec"))),
-                       "tried_here": tried.get(engine, linux and hw.get("accel") == "gpu" and vendor == "amd"), "fits": bool(m and m["fit"] == "fast" and m["tested"])}
+                       "tried_here": tried.get(engine, linux and hw.get("accel") == "gpu" and vendor == "amd"), "spread": bool(m and m.get("spread_here")),
+                       "fits": bool(m and m["tested"] and (m["fit"] == "fast" or m.get("spread_here")))}
     best = "magnitude" if out["magnitude"]["fits"] else "ollama"
     out[best]["recommended"] = bool(out[best]["model"])
     return out
@@ -586,7 +594,7 @@ def plan(hw: dict, engine: str | None = None) -> dict:
     def gain(r, swap):
         return round(((a["sec_per_page"] - r["sec_per_page"]) * PLAN_PAGES - swap) / 60)
 
-    reasons = {"assess": [{"key": "pl_assess_" + a["fit"], "vars": {"m": a["name"], "s": a["sec_per_page"]}}], "read": [], "read_fix": []}
+    reasons = {"assess": [{"key": "pl_assess_" + ("spread" if a.get("spread_here") else a["fit"]), "vars": {"m": a["name"], "s": a["sec_per_page"]}}], "read": [], "read_fix": []}
     if a.get("small"):
         reasons["assess"] += [{"key": "pl_small", "vars": {"r": a["small"]["read"]}}] + [
             {"key": key, "vars": {}} for key, so in (("pl_small_slow", a["fit"] == "slow"), ("pl_small_tight", a["tight"])) if so]

@@ -6469,7 +6469,7 @@ function engineHere(k) {
   const line = s => h("div", { class: "small" }, s);
   if (!a.model) return line(t("eng_here_none"));
   return [line(t("eng_here", { m: a.model, gb: numText(a.download_gb), t: fmtDur(a.sec_per_page), how: t(a.from_measured ? "eng_from_measured" : "eng_estimated") })),
-    a.recommended ? line(t(`eng_why_${k}`)) : null, a.tried_here ? null : line(t("eng_untried", { e: ENGINE_NAMES[k] }))];
+    a.recommended ? line(t(`eng_why_${k}${a.spread ? "_spread" : ""}`)) : null, a.tried_here ? null : line(t("eng_untried", { e: ENGINE_NAMES[k] }))];
 }
 // for which computers the Handschrift-Turbo is worth it: where the AI is slow, also with a small graphics card
 function turboAdvice() {

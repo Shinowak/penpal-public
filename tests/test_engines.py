@@ -242,7 +242,8 @@ def test_every_engine_offers_only_models_it_can_run(sandbox):
     assert {"qwen4-35b-s", "qwen4-35b-l"} <= {m["key"] for m in mag} and "qwen38-q3" not in [m["key"] for m in mag]
     assert catalog.plan(hw, engine="magnitude")["assess"] == "qwen4-35b-s"
     small = {"accel": "gpu", "vram_gb": 8, "ram_gb": 16, "disk_free_gb": 100}
-    assert catalog.plan(small, engine="magnitude")["assess"] in ("gemma4-12b", "qwen35-4b")
+    assert catalog.plan(small, engine="magnitude")["assess"] == "qwen4-35b-s"  # spread over the card and RAM (#322)
+    assert catalog.plan(small | {"vram_gb": 6}, engine="magnitude")["assess"] != "qwen4-35b-s"
 
 
 def test_thinking_levels_are_known_for_a_model_under_its_engines_name(magnitude):
@@ -730,10 +731,10 @@ def test_the_first_setup_starts_with_the_proposed_engine_later_the_one_in_use_st
 
 
 def test_corrected_hardware_brings_its_own_proposal_in_the_first_setup(sandbox, monkeypatch):
-    """'Something wrong?' in the setup: 16 GB instead of 8 – the engine proposed then is the one ticked (#308)."""
+    """'Something wrong?' in the setup: 16 GB instead of 6 – the engine proposed then is the one ticked (#308)."""
     from penpal import hardware
     from penpal.app import Api
-    monkeypatch.setattr(hardware, "detect", lambda: {"os": "linux", "accel": "gpu", "vram_gb": 8, "ram_gb": 32, "disk_free_gb": 300})
+    monkeypatch.setattr(hardware, "detect", lambda: {"os": "linux", "accel": "gpu", "vram_gb": 6, "ram_gb": 32, "disk_free_gb": 300})
     monkeypatch.setattr(hardware, "free_disk_gb", lambda *a: 300)
     api = Api()
     config.update(setup_done=False)

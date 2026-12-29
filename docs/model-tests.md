@@ -239,6 +239,22 @@ Auf fünf der sechs Seiten ist der Vergleichstext aus diesem großen Modell ents
 
 Ein echter Laptop ist vermutlich langsamer. Macs mit 8 GB sind nicht gemessen, ihre Zeiten in PenPal sind geschätzt.
 
+## Magnitude mit weniger Grafikspeicher (29. Dezember 2026, #322)
+
+Qwen 4 klein (UD-IQ2_XS) mit Magnitude 0.3.41 auf der RX 6800. Grafik- und Arbeitsspeicher sind über Magnitudes eigene Grenzen (`magnitude
+memory set`) beschränkt, der Arbeitsspeicher zusätzlich vom System. Dieselben 4 Handschriftseiten und 8 Bewertungen, je ein Durchlauf, Kontext 32k.
+
+| Nachgestellt | Grenze für das Modell | unbrauchbar | s/Seite | s/Bewertung | mittlerer Abstand zu den bestätigten Punkten | erste Antwort nach |
+|---|---|---|---|---|---|---|
+| Grafikkarte 16 GB | keine | 0 | 23 | 30 | 2,00 | 132 s |
+| Grafikkarte 8 GB, Computer mit 16 GB RAM | 7 GB + 10 GB RAM | 0 | 31 | 36 | 2,06 | 313 s |
+| Grafikkarte 6 GB, Computer mit 16 GB RAM | 5 GB + 10 GB RAM | startet nicht, 1,5 GB fehlen | – | – | – | – |
+
+- Text zu 94 % gleich wie die geprüfte Fassung, mit 8 und mit 16 GB. Die Seiten sind nicht dieselben wie am 20. Dezember (18 s, 0,871).
+- Die erste Antwort dauert beim ersten Mal so lange, weil Magnitude seine Rechenprogramme auf die Aufteilung abstimmt.
+- **Grenzen:** eine schnelle Karte mit wenig freigegebenem Speicher, kein echter 8-GB-Computer. Eine echte 8-GB-Karte rechnet meist langsamer, und
+  eine langsamere Festplatte bremst zusätzlich. NVIDIA und Windows sind nicht gemessen.
+
 ## Maßstab der Lehrkraft bei offenen Fragen (20. Dezember 2026, #200)
 
 Magnitude mit Qwen 4 klein (UD-IQ2_XS, DFlash2), RX 6800. 8 bestätigte Arbeiten, Aufgaben A3 (10 Punkte) und A6 (8 Punkte), je zweimal
