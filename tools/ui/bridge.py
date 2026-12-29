@@ -1,6 +1,6 @@
 """Test bridge for screenshots and the layout audit: serves the web interface over HTTP with the real Python API
 in a sandbox (own settings, no AI). Settings via PP_SETTINGS (JSON), hardware via PP_HW; PP_FAKE_AI (JSON list of files to
-"pick") puts a stand-in in place of the AI (walk.py), PP_REPORT: where results are written. Not part of the app."""
+"pick") puts a stand-in in place of the AI (walk.py), PP_AI_ON shows the switch as with a loaded model (pictures only), PP_REPORT: where results are written. Not part of the app."""
 import json, os, sys, tempfile
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
@@ -18,7 +18,8 @@ if os.environ.get("PP_FAKE_AI"):  # before the Api looks for it: a Handschrift-T
     from penpal import readers; readers.turbo_dir = lambda: None
 api = Api()
 HW = {"os": "linux", "cpu": "AMD Ryzen 7 5800X", "ram_gb": 32, "accel": "gpu", "vram_gb": 16, "disk_free_gb": 300,
-      "best_gpu": {"name": "AMD Radeon RX 6800", "vram_gb": 16}, "gpus": [{"name": "AMD Radeon RX 6800"}]}
+      "best_gpu": {"name": "AMD Radeon RX 6800", "vram_gb": 16, "vendor": "amd"},
+      "gpus": [{"name": "AMD Radeon RX 6800", "vendor": "amd"}]}
 HW.update(json.loads(os.environ.get("PP_HW", "{}")))
 import penpal.hardware as hwmod; hwmod.detect = lambda: dict(HW); hwmod.free_disk_gb = lambda *a: HW["disk_free_gb"]
 api._runner._hw = dict(HW)
@@ -28,6 +29,10 @@ def report(row):
 if os.environ.get("PP_FAKE_AI"):
     sys.path.insert(0, str(Path(__file__).parent))
     import fake_ai; fake_ai.install(api, json.loads(os.environ["PP_FAKE_AI"]), lambda text: report({"state": "FAILED", "error": text}))
+if os.environ.get("PP_AI_ON"):  # pictures for the README: the AI as in use, although none runs here
+    real_modules = api.modules
+    api.modules = lambda: (lambda st: st | {"rows": [r | {"on": True, "can": True} if r["id"] == "engine" or r["id"].startswith("model:") else r
+                                                     for r in st["rows"]]})(real_modules())
 WEB = Path(__file__).resolve().parents[2] / "web"
 SHIM = """<script>
 window.__ev=[];window.pywebview={api:new Proxy({},{get:(_,n)=>(...a)=>fetch('/api/'+n,{method:'POST',body:JSON.stringify(a)}).then(r=>r.json())})};

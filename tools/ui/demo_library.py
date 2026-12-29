@@ -1,6 +1,8 @@
 """Builds an invented demo library for screenshots (README, docs): one History class with made-up pupils, handwritten
-pages, read lines and a checklist assessment – no real pupil data, no AI needed. Not part of the app.
-    .venv/bin/python tools/ui/demo_library.py <empty folder> <handwriting font .ttf>
+pages, read lines, a checklist assessment and a conversation – no real pupil data, no AI needed: the assessments and answers
+are written by hand as examples. Not part of the app.
+    .venv/bin/python tools/ui/demo_library.py <empty folder> <handwriting font .ttf> [en|de]
+Prints the ids as JSON, with a finding for "Check consistency" (shown only where a picture needs it).
 Then: PP_SETTINGS='{"library": "<folder>", "language": "en"}' .venv/bin/python tools/ui/bridge.py (see shots.sh)."""
 import io
 import json
@@ -8,59 +10,38 @@ import os
 import random
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 lib, font_path = Path(sys.argv[1]).resolve(), sys.argv[2]
+LANG = sys.argv[3] if len(sys.argv) > 3 else "en"
 lib.mkdir(parents=True, exist_ok=True)
 cfg = Path(tempfile.mkdtemp(prefix="ppdemo-"))
 (cfg / "penpal").mkdir()
-(cfg / "penpal" / "settings.json").write_text(json.dumps({"library": str(lib), "language": "en", "setup_done": True}))
+(cfg / "penpal" / "settings.json").write_text(json.dumps({"library": str(lib), "language": LANG, "setup_done": True}))
 os.environ["XDG_CONFIG_HOME"] = str(cfg)
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from PIL import Image, ImageDraw, ImageFont  # noqa: E402
+
+from demo_texts import TEXTS  # noqa: E402
 
 from penpal import library  # noqa: E402
 from penpal.app import Api  # noqa: E402
 from penpal.transcribe import lines_to_text  # noqa: E402
 
 random.seed(7)
+D = TEXTS[LANG]
 api = Api()
-PUPILS = ["Lena Moreau", "Tomás Ferreira", "Anna Kowalski", "Jonas Berg", "Sofia Lindqvist", "Matteo Rossi"]
-c = api.create_class("History S5", "history", "S5", "es-s4-6", "\n".join(PUPILS), color="#2F6FDE", system="es",
-                     level="s4-7", school_type="europaeisch", text_language="en")
-a = api.create_assignment(c["id"], "Test: The Industrial Revolution", "2026-11-24")
-
-A1 = ["Names the steam engine as a key invention", "Explains why coal and iron mattered for factories",
-      "Gives a reason why Britain industrialised first"]
-A2 = ["Uses the source (factory report, 1833) correctly", "Describes working conditions of children",
-      "Weighs positive and negative effects", "Reaches a justified judgement"]
-a = library.get_assignment(a["id"])
+assert library.root().resolve() == lib, "the demo must never write into the teacher's own library"
+LENA, TOMAS, SOFIA, ANNA, JONAS = "Lena Moreau", "Tomás Ferreira", "Sofia Lindqvist", "Anna Kowalski", "Jonas Berg"
+c = api.create_class(D["class"], "history", "S5", "es-s4-6", "\n".join([LENA, TOMAS, SOFIA, ANNA, JONAS, "Matteo Rossi"]),
+                     color="#2F6FDE", system="es", level="s4-7", school_type="europaeisch", text_language=LANG)
+a = library.get_assignment(api.create_assignment(c["id"], D["title"], "2026-11-24")["id"])
 parts = a["template"]["blocks"][0]["parts"]
-parts[0].update(title="Causes", max=30, task="Explain why the Industrial Revolution began in Britain.",
-                expectations="\n".join(A1))
-parts[1].update(title="Source analysis", max=70,
-                task="Analyse the factory report (1833) and judge the effects of industrialisation on children.",
-                expectations="\n".join(A2))
+for part, most, key in zip(parts, (30, 70), ("A1", "A2"), strict=False):
+    part.update(title=D[key]["title"], max=most, task=D[key]["task"], expectations="\n".join(D[key]["expect"]))
+a["template"]["teacher_focus"] = D["guidance"]
 library.save_assignment(a)
-
-TEXTS = {
-    "Lena Moreau": ["Task 1", "The Industrial Revolution began in Britain because",
-                    "it had a lot of coal and iron near the rivers.",
-                    "The steam engine by James Watt made factories",
-                    "independent from water power. Britain also had",
-                    "colonies, so there was money and a big market.", "",
-                    "Task 2", "The factory report of 1833 shows that children",
-                    "worked up to 12 hours a day in the cotton mills.",
-                    "They were beaten when they fell asleep. On the",
-                    "other hand families needed the wages. In my",
-                    "opinion the effects on children were mostly",
-                    "negative, because they had no school and got ill."],
-    "Tomás Ferreira": ["Task 1", "Britain had coal and iron and the steam engine.",
-                       "Factorys could be build everywhere.", "",
-                       "Task 2", "In the source children work very long.",
-                       "It was hard and dangerous for them. Some",
-                       "children died. I think it was bad."],
-}
 F = ImageFont.truetype(font_path, 58)
 
 
@@ -88,73 +69,54 @@ def page(lines):
     return buf.getvalue(), out
 
 
-def check(text, status, quote="", note=""):
-    return {"expectation": text, "status": status, "ai_status": status, "quote": quote, "note": note}
-
-
-ASSESS = {
-    "Lena Moreau": ({"A1": (27, [check(A1[0], "full", "The steam engine by James Watt made factories"),
-                                 check(A1[1], "full", "it had a lot of coal and iron near the rivers."),
-                                 check(A1[2], "partial", "colonies, so there was money and a big market.",
-                                       "Reason named, the link to trade only hinted at.")]),
-                     "A2": (56, [check(A2[0], "full", "The factory report of 1833 shows that children"),
-                                 check(A2[1], "full", "worked up to 12 hours a day in the cotton mills."),
-                                 check(A2[2], "partial", "On the other hand families needed the wages.",
-                                       "Only one positive effect, not developed."),
-                                 check(A2[3], "full", "In my opinion the effects on children were mostly")])},
-                    {"overall": "You explain the causes clearly and use the source with precise details. Your "
-                                "judgement is well founded; weigh the positive side a little more next time.",
-                     "strengths": ["Precise use of the source", "Clear judgement with a reason"],
-                     "development": ["Develop both sides before judging"]}),
-    "Tomás Ferreira": ({"A1": (15, [check(A1[0], "full", "Britain had coal and iron and the steam engine."),
-                                    check(A1[1], "partial", "Factorys could be build everywhere.",
-                                          "Named, but not explained."),
-                                    check(A1[2], "missing", "", "No reason why Britain was first.")]),
-                        "A2": (28, [check(A2[0], "partial", "In the source children work very long.",
-                                          "No details from the source."),
-                                    check(A2[1], "full", "It was hard and dangerous for them."),
-                                    check(A2[2], "missing", "", "Only negative effects."),
-                                    check(A2[3], "partial", "I think it was bad.", "Judgement without a reason.")])},
-                       {"overall": "You know the key invention and see that child labour was dangerous. Use "
-                                   "details from the source and give reasons for your judgement.",
-                        "strengths": ["Knows the key invention"],
-                        "development": ["Quote the source", "Give reasons", "Spelling: factories, built"]}),
-}
-
-PART_NOTE = {
-    "Lena Moreau": {"A1": "Steam engine, coal and iron explained; the colonies only hinted at as a reason.",
-                    "A2": "Precise details from the report and a clear judgement; the positive side stays short."},
-    "Tomás Ferreira": {"A1": "Key invention named; why Britain came first is missing.",
-                       "A2": "The source is hardly used and the judgement has no reason."},
-}
-a = library.get_assignment(a["id"])
-cls = library.get_class(c["id"])
-ids = {s["name"]: s["id"] for s in cls["students"]}
-for name, lines in TEXTS.items():
+def add(name, lines, status):
+    """The photo of one pupil with the text that was read from it."""
     jpg, boxes = page(lines)
     p = library.add_page(a, Path(f"{name.split()[0].lower()}-1.jpg"), jpg)
     p.update(student_id=ids[name], status="read", lines=boxes, text=lines_to_text(boxes), detected_name=name)
     sub = library.submission(a, ids[name])
-    sub["pages"] = [p["id"]]
-    sub["transcript"], sub["transcript_status"] = p["text"], "checked"
-    res, fb = ASSESS[name]
-    sub["assessment"] = {"parts": {k: {"ai_points": pts, "points": pts, "mode": "checklist", "checks": ch,
-                                       "comment": PART_NOTE[name][k], "ai_comment": PART_NOTE[name][k],
-                                       "positives": [], "negatives": []}
-                                   for k, (pts, ch) in res.items()},
-                         "feedback": fb | {"ai": {"overall": fb["overall"]}}, "text_hash": library.text_hash(sub["transcript"])}
-a["template"]["teacher_focus"] = ("Source work counts most: details from the report and a reasoned judgement. "
-                                  "Spelling hardly. Encourage the weaker ones.")
-for name, note in (("Lena Moreau", "Strong source work, judgement convincing."),
-                   ("Tomás Ferreira", "Knows the basics, hardly uses the source.")):
-    library.submission(a, ids[name])["teacher_first"] = {"grade": None, "note": note, "at": 1795900000}
-sub = library.submission(a, ids["Lena Moreau"])
-sub["confirmed"] = True
-for name in ("Anna Kowalski", "Jonas Berg"):  # read, not yet checked
-    jpg, boxes = page(["Task 1", "The steam engine and coal were important", "for the first factories in Britain."])
-    p = library.add_page(a, Path(f"{name.split()[0].lower()}-1.jpg"), jpg)
-    p.update(student_id=ids[name], status="read", lines=boxes, text=lines_to_text(boxes))
-    s = library.submission(a, ids[name])
-    s["pages"], s["transcript"], s["transcript_status"] = [p["id"]], p["text"], "auto"
+    sub["pages"], sub["transcript"], sub["transcript_status"] = [p["id"]], p["text"], status
+    return sub
+
+
+a = library.get_assignment(a["id"])
+ids = {s["name"]: s["id"] for s in library.get_class(c["id"])["students"]}
+for name, w in D["assessed"].items():
+    sub = add(name, w["lines"], "checked")
+    judged = {}
+    for key, (points, rows) in w["checks"].items():
+        assert all(q in " ".join(sub["transcript"].split()) for _, q, _ in rows if q), f"quote not in the text of {name}"
+        checks = [{"expectation": x, "status": s, "ai_status": s, "quote": q, "note": n}
+                  for x, (s, q, n) in zip(D[key]["expect"], rows, strict=True)]
+        judged[key] = {"ai_points": points, "points": points, "mode": "checklist", "checks": checks, "comment": w["comment"][key],
+                       "ai_comment": w["comment"][key], "positives": [], "negatives": []}
+    sub["assessment"] = {"parts": judged, "feedback": w["feedback"] | {"ai": {"overall": w["feedback"]["overall"]}},
+                         "text_hash": library.text_hash(sub["transcript"])}
+    sub["teacher_first"] = {"grade": None, "note": w["first"], "at": 1795900000}
+for name in (ANNA, JONAS):  # read, not yet checked
+    add(name, D["short"], "auto")
+library.submission(a, ids[LENA])["confirmed"] = True
+question, answer, reason = D["chat"]
+library.submission(a, ids[TOMAS])["session"] = {"id": "demo0001", "events": [], "seen": {}, "chat": [
+    {"role": "user", "content": question, "at": time.time()},
+    {"role": "assistant", "content": answer, "at": time.time(), "tools": [{"name": "pupil_work", "args": {"pupil": TOMAS}}],
+     "changes": [{"id": "demo0002", "sid": ids[TOMAS], "status": "open", "reason": reason, "confirmed": False, "kind": "points",
+                  "task": "A2", "keys": ["A2"], "before": 28, "after": 32}]}]}
 library.save_assignment(a)
-print(json.dumps({"class": c["id"], "assignment": a["id"], "pupils": ids}))
+a = library.get_assignment(a["id"])
+results = api.get_assignment(a["id"])["results"]
+for name, w in D["assessed"].items():  # the comparison with the first impression belongs to the grade as it is now
+    library.submission(a, ids[name])["assessment"]["deviation"] = {
+        "for": [None, w["first"]], "ai_label": results[ids[name]]["checklist"]["label"], "gap": None, "summary": w["compare"], "points": []}
+library.save_assignment(a)
+
+
+def side(name):
+    r = next(x for x in library.get_assignment(a["id"])["submissions"][ids[name]]["assessment"]["parts"]["A2"]["checks"]
+             if x["expectation"] == D["A2"]["expect"][1])
+    return {"sid": ids[name], "status": r["status"], "quote": r["quote"], "note": r["note"]}
+
+
+flag = {"part": "A2", "expectation": D["A2"]["expect"][1], "reason": D["consistency"]["reason"], "recommend": "favor",
+        "options": D["consistency"]["options"], "a": side(TOMAS), "b": side(SOFIA)}
+print(json.dumps({"class": c["id"], "assignment": a["id"], "pupils": ids, "consistency": {"flags": [flag], "checked": 7}}))

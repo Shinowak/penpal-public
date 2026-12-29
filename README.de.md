@@ -4,13 +4,12 @@
 
 # PenPal
 
-**Von der Handschrift zum begründeten Rückmeldebogen – auf dem eigenen Computer der Lehrkraft.**
+**Weniger Zeit mit Entziffern und Abhaken. Mehr Zeit für das Urteil, das nur du fällen kannst.**
 
-PenPal liest Fotos handschriftlicher Schülerarbeiten, zeigt den Text zum Prüfen neben dem Original<br>
-und bereitet die Bewertung nach dem eigenen Erwartungshorizont vor.<br>
-**Die KI schlägt vor. Die Lehrkraft entscheidet.**
+PenPal liest Fotos handschriftlicher Schülerarbeiten und bereitet die Bewertung nach deinem Erwartungshorizont vor.<br>
+Alles läuft auf deinem eigenen Computer. **Die KI schlägt vor. Du entscheidest.**
 
-[Herunterladen](https://github.com/Shinowak/penpal-public/releases) · [Installieren](docs/INSTALL.md) · [So arbeitet PenPal](#so-arbeitet-penpal) · [Datenschutz](#datenschutz) · [English](README.md) · **Deutsch**
+[**Herunterladen**](https://github.com/Shinowak/penpal-public/releases) · [Installieren](#installieren) · [Was die KI tut](#was-die-ki-tut-und-was-du-tust) · [Zahlen](#was-wir-gemessen-haben) · [Datenschutz](#datenschutz) · [English](README.md) · **Deutsch**
 
 ![Stand: Tester-Version](https://img.shields.io/badge/Stand-Tester--Version-E08A00)
 ![Die KI läuft lokal](https://img.shields.io/badge/KI-l%C3%A4uft%20lokal-1A8F4A)
@@ -18,84 +17,192 @@ und bereitet die Bewertung nach dem eigenen Erwartungshorizont vor.<br>
 ![Lizenz EUPL-1.2](https://img.shields.io/badge/Lizenz-EUPL--1.2-2F6FDE)
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/de-texts-dark.png">
-  <img src="docs/img/de-texts.png" alt="PenPal, Schritt Texte: links die handschriftliche Seite, rechts jede Zeile mit dem gelesenen Text" width="900">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/de-texts-dark.webp">
+  <img src="docs/img/de-texts.webp" alt="PenPal, Schritt Texte prüfen: links die handschriftliche Seite, rechts jede Zeile mit dem gelesenen Text" width="900">
 </picture>
 
 </div>
 
-## Wozu PenPal
+## Kennst du das?
 
-Handschriftliche Arbeiten zu korrigieren kostet Abende und Wochenenden: entziffern, jede Antwort mit dem
-Erwartungshorizont vergleichen, für alle einen fairen, begründeten Bogen schreiben. Vieles davon kann KI abnehmen – aber
-Schülerarbeiten sind personenbezogene Daten Minderjähriger, und die meisten KI-Werkzeuge schicken sie in eine Cloud.
+Der Stapel liegt da. Bei der achtzehnten Arbeit fragst du dich, ob du bei der dritten genauso streng warst. Die Rückmeldungen
+werden kürzer, je später der Abend wird.
+
+Damit bist du nicht allein: **40 % der Lehrkräfte in den OECD-Ländern nennen zu viel Korrigieren als Quelle von Stress**
+([OECD, TALIS 2024](https://www.oecd.org/en/publications/results-from-talis-2024_90df6235-en/full-report/the-demands-of-teaching_0e941e2f.html)).
+
+KI kann hier viel Routine abnehmen. Aber Schülerarbeiten sind personenbezogene Daten von Minderjährigen. Sie gehören nicht in
+irgendeinen Chat im Internet. Wer KI beim Korrigieren nutzen will, braucht deshalb ein Werkzeug, bei dem die Arbeiten den
+eigenen Computer nicht verlassen. Dafür ist PenPal da.
 
 | | |
 |---|---|
-| 🔒 **Bleibt auf deinem Computer** | Das KI-Modell läuft lokal. Keine Cloud, kein Konto, keine Telemetrie. |
-| ✍️ **Liest Handschrift** | Jede Zeile des Fotos steht neben dem gelesenen Text und lässt sich gleich korrigieren. |
-| ⚖️ **Bewertet nach deinem Erwartungshorizont** | Jede Erwartung wird einzeln geprüft, mit Zitaten aus dem Schülertext als Beleg, wo es welche gibt. |
-| 🧑‍🏫 **Du entscheidest** | Nichts gilt, bevor du es bestätigst. Deine eigene Note hat immer Vorrang. |
+| 🔒 **Bleibt bei dir** | Die KI läuft auf deinem Computer. Keine Cloud, kein Konto, keine Nutzungsstatistik. |
+| ✍️ **Entziffert** | Jede Zeile des Fotos steht neben dem gelesenen Text. Lesefehler verbesserst du an Ort und Stelle. |
+| ⚖️ **Begründet** | Zu jeder Erwartung ein Urteil, mit Zitat aus dem Schülertext, wo es eines gibt. |
+| 🎯 **Bleibt einheitlich** | Ähnliche Antworten mit unterschiedlichem Urteil werden dir gezeigt, auch zwischen Arbeit 3 und Arbeit 18. |
+| 🧑‍🏫 **Überlässt dir die Note** | Nichts gilt, bevor du es bestätigst. Deine eigene Note geht immer vor. |
 
-## So arbeitet PenPal
+## Was die KI tut und was du tust
 
-**1 · Arbeit & Kriterien** – Aufgaben, Punkte und Erwartungshorizont eintragen, aus einer Datei lesen oder von der KI
-entwerfen lassen. Du legst fest, worauf es ankommt, wie streng und in welchem Ton. Ohne deine Vorgaben keine KI-Bewertung.
+Die KI ist hier wie eine Hilfskraft, die vorarbeitet. Sie legt dir alles zurecht, mit Belegen. Das Urteil bleibt bei dir.
 
-**2 · Abgaben** – Alle Fotos der Klasse auf einmal ablegen. PenPal liest die Namen und ordnet die Seiten zu.
+| Schritt | Das bereitet die KI vor | Das entscheidest du |
+|---|---|---|
+| **1 · Arbeit & Kriterien** | Liest Aufgaben und Punkte aus dem Aufgabenblatt. Entwirft auf Wunsch einen Erwartungshorizont. | Worauf es ankommt, wie streng, in welchem Ton. **Ohne deine Vorgaben gibt es keine KI-Bewertung.** |
+| **2 · Abgaben** | Liest die Namen auf den Blättern und ordnet die Fotos der ganzen Klasse zu. | Ob die Zuordnung stimmt. |
+| **3 · Texte prüfen** | Schreibt die Handschrift Zeile für Zeile ab. | Ob der Text stimmt. Foto und Text stehen nebeneinander. |
+| **4 · Bewerten** | Prüft jede Erwartung einzeln, sucht die passende Stelle, schlägt Punkte vor und entwirft die Rückmeldung. | Jeden Haken, jeden Punkt, jeden Satz und die Note. |
+| **5 · Ausgeben & Drucken** | – | Was ausgegeben wird: Rückmeldebögen, Klassenübersicht, Excel-Tabelle. |
 
-**3 · Texte** – Den Text Zeile für Zeile mit dem Foto vergleichen.
+### So kommt ein Punktvorschlag zustande
 
-**4 · Bewerten** – Deine erste Einschätzung steht neben PenPals Checkliste. Den Bewertungsvorschlag ändern, besprechen oder
-bestätigen.
+Die KI gibt keine Note „aus dem Bauch heraus“. Sie geht deinen Erwartungshorizont durch und hakt ab: erfüllt, teilweise erfüllt
+oder nicht erfüllt. Daneben steht, auf welche Stelle sie sich stützt und was ihr fehlt. Ein Klick ändert das Urteil.
 
-**5 · Ausgeben** – Rückmeldebögen als Word-Dateien (auch als PDF, wenn LibreOffice installiert ist), eine Klassenübersicht und
-eine Excel-Tabelle.
+<img src="docs/img/de-checks.webp" alt="Bewerten: Unter der Handschrift steht jede Erwartung mit Haken, Zitat aus dem Schülertext und kurzer Begründung; die Punkte lassen sich ändern" width="900">
 
-<img src="docs/img/de-assess.png" alt="Schritt Bewerten: Notenvorschlag, die erste Einschätzung der Lehrkraft neben PenPals Checkliste und der Rückmeldebogen mit den Begründungen" width="900">
+### Ein Assistent, der die Arbeit kennt
+
+„Warum bei der Quelle nur teilweise?“ Frag nach. Der Assistent kennt die Abgabe, deinen Erwartungshorizont und deine Vorgaben.
+Änderungen bietet er als Karte an. Sie wirken erst, wenn du auf **Übernehmen** klickst.
+
+<img src="docs/img/de-assistant.webp" alt="Der Assistent beantwortet eine Frage zu einer Abgabe und bietet eine Punktänderung als Karte mit Übernehmen und Verwerfen an" width="900">
+
+### Derselbe Maßstab für alle
+
+*Einheitlichkeit prüfen* legt die Urteile der ganzen Klasse nebeneinander. Du siehst, wo ähnliche Antworten verschieden bewertet
+wurden, und was jede Entscheidung für die Punkte bedeutet, **bevor** du sie triffst.
+
+<img src="docs/img/de-consistency.webp" alt="Einheitlichkeit prüfen: zwei ähnliche Antworten mit verschiedenem Urteil nebeneinander, darunter die möglichen Entscheidungen mit ihrer Wirkung auf die Punkte" width="900">
+
+Dabei zählt auch dein erster Eindruck: Du hältst ihn fest, **bevor** du den Vorschlag siehst. So prägt die KI dein Urteil nicht vor.
+
+## Was wir gemessen haben
+
+| | |
+|---|---|
+| **97&nbsp;%** | der 300 wichtigen Inhalte (Zahlen, Fachbegriffe, Aussagen) auf 25 handschriftlichen Seiten richtig gelesen |
+| **84&nbsp;%** | von 180 Einzelurteilen gleich wie eine von Hand erstellte Vergleichsbewertung, **98&nbsp;%** höchstens eine Stufe daneben |
+| **67&nbsp;%** | von 79 bewerteten Aufgaben höchstens einen Punkt neben den bestätigten Punkten, 35&nbsp;% genau gleich |
+
+Die dritte Zeile ist der Grund, warum du jeden Vorschlag bestätigst: Er ist ein guter Ausgangspunkt, aber kein fertiges Ergebnis.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/de-time-dark.svg">
+  <img src="docs/img/de-time.svg" alt="Rechenzeit der KI für 25 Personen mit je 2 Seiten und 2 Aufgaben: Grafikkarte mit Magnitude 39 Minuten, Grafikkarte mit Ollama und großem Modell 4 Stunden 38 Minuten, Computer mit 8 GB ohne Grafikkarte 3 Stunden 50 Minuten" width="900">
+</picture>
+
+Diese Zeit arbeitet der Computer, nicht du. Du kannst die Klasse nachmittags starten und fertige Vorschläge schon prüfen, während die
+übrigen entstehen.
+
+**Und deine Zeit?** Die haben wir noch nicht gemessen, deshalb steht hier keine Zahl. Was wegfällt, ist vor allem Entziffern, Zuordnen,
+Zusammenrechnen und das erste Formulieren. Was bleibt, ist Prüfen und Entscheiden. Am besten vergleichst du selbst: einige Arbeiten wie
+gewohnt, einige mit PenPal. Über deine Zeiten freuen wir uns als [Rückmeldung](#mitmachen).
 
 <details>
-<summary><b>Weitere Bilder</b>: Arbeit & Kriterien, Abgaben, Ausgeben</summary>
+<summary><b>Wie gemessen wurde</b>, und was die Zahlen nicht sagen</summary>
 <br>
-<img src="docs/img/de-setup.png" alt="Schritt Arbeit und Kriterien: Aufgaben mit Punkten, Erwartungshorizont und die Vorgaben der Lehrkraft" width="900">
-<img src="docs/img/de-subs.png" alt="Schritt Abgaben: alle Schülerinnen und Schüler mit Fotos, Stand des Textes, Bewertung und Note" width="900">
-<img src="docs/img/de-export.png" alt="Schritt Ausgeben: Durchschnitt, Notenspiegel und die am häufigsten verfehlten Erwartungen" width="900">
+
+- **Lesen:** 25 Seiten aus drei Fächern, Modell Qwen 3.8 27B. **Urteile:** Biologiearbeit einer 7. Klasse, 10 Personen, dasselbe
+  Modell. **Punkte:** dieselbe Arbeit, 79 bewertete Aufgaben. Die bestätigten Punkte begannen als Vorschläge dieses Modells, das begünstigt das Ergebnis.
+- **Zeiten:** Computer mit AMD Radeon RX 6800 (16 GB) unter Linux, je Einstellung ein Durchlauf mit 8 Bewertungen. Magnitude: Qwen 4 35B
+  in der kompakten Fassung, 18 s je Seite und 29 s je Aufgabe. Ollama: Qwen 3.8 27B, 39 s und 295 s.
+- **8 GB:** auf einem gedrosselten Desktop-Computer nachgestellt, Qwen 3.5 2B, 210 s je Seite und 55 bis 77 s je Aufgabe. Ein echter Laptop
+  ist vermutlich langsamer. Das kleine Modell liest auch ungenauer.
+- **Nicht enthalten** sind Laden, Zuordnen und das Schreiben der Gesamtrückmeldung.
+- Die Stichproben sind klein. Alle Messungen, auch die ungünstigen: [`docs/model-tests.md`](docs/model-tests.md).
 </details>
 
-Die Bilder zeigen eine erfundene Klasse, keine echten Schüler:innen.
+## Das Ergebnis: ein begründeter Rückmeldebogen
 
-## Was PenPal kann
+Jedes Kind bekommt nachvollziehbare Punkte, eine Begründung je Aufgabe, Stärken und die nächsten Schritte. Den Bogen passt du an und
+gibst ihn als Word-Datei aus, auch als PDF, wenn LibreOffice installiert ist.
 
-- **Europäische Schulen zuerst:** die Fächer der Europäischen Schulen mit ihren amtlichen Bewertungskriterien, gelesen aus
-  dem offiziellen Lehrplan, und ihre Notenskalen (A–FX, 0–10).
-- **Auch für andere Schulen:** deutsche Skalen (1–6, 0–15 Punkte, Dezimalnoten), Prozent oder deine eigene Skala.
-- **Gleicher Maßstab für alle:** *Einheitlichkeit prüfen* vergleicht die Urteile innerhalb der Klasse.
-- **Ein Assistent, der die Arbeit kennt:** ein Gespräch für jede Klassenarbeit und eines für jede Abgabe. Er beantwortet
-  Fragen und schlägt Änderungen als Karten vor. Du übernimmst sie oder nicht.
-- **Lernt sichtbar von dir:** Änderst du Vorschläge öfter auf dieselbe Weise, schlägt PenPal eine Regel vor, die du lesen,
-  ändern und löschen kannst. Der optionale Handschrift-Turbo lernt aus geprüften Texten die
-  Handschriften deiner Klasse.
-- **KI wählen und tauschen:** Die Einrichtung schlägt KI-Motor und Modell für deinen Computer vor, mit Grund, Downloadgröße
-  und erwarteter Zeit. Beides lässt sich später ändern.
-- Deutsch und Englisch, hell und dunkel, mit Erklärungen neben den Bedienelementen.
+<img src="docs/img/de-sheet.webp" alt="Rückmeldebogen: oben die eigene Einschätzung neben der Checkliste, darunter Ergebnis, Note und Begründung je Aufgabe" width="900">
 
-## Was noch nicht geht
+<details>
+<summary><b>Weitere Bilder</b>: Arbeit & Kriterien, Abgaben, Notenspiegel</summary>
+<br>
+<img src="docs/img/de-setup.webp" alt="Schritt Arbeit und Kriterien: Aufgaben mit Punkten, Erwartungshorizont und die Vorgaben der Lehrkraft" width="900">
+<img src="docs/img/de-subs.webp" alt="Schritt Abgaben: alle Schülerinnen und Schüler mit Fotos, Stand des Textes, Bewertung und Note" width="900">
+<img src="docs/img/de-export.webp" alt="Schritt Ausgeben: Durchschnitt, Notenspiegel und die am häufigsten verfehlten Erwartungen" width="900">
+</details>
 
-- **Sprache in Handschrift beurteilen.** Beim Lesen verbessert die KI viele Rechtschreibfehler still (24 von 33 in einer
-  eigenen kleinen Messung). Bei handschriftlichen Arbeiten beurteilt deshalb die Lehrkraft die Sprache am Foto. Getippte Arbeiten sind
-  nicht betroffen.
-- **Fehlerfrei lesen.** Darum ist das Prüfen der Texte ein eigener Schritt.
-- **Auf jedem Computer gut laufen.** Ohne Grafikkarte kann das Lesen einer Seite mehrere Minuten dauern. Bei 8 GB
-  Arbeitsspeicher passt nur ein kleines Modell: Es liest ungenauer, und seine Punktvorschläge sind nur ein grober Anhaltspunkt.
+*Alle Bilder zeigen eine erfundene Klasse. Die Schülertexte, Bewertungen und Antworten darin sind von Hand geschriebene Beispiele.*
 
-Das ist eine **Tester-Version**. Entwickelt und benutzt wird PenPal unter Linux mit einer AMD-Grafikkarte. Die Pakete für
-Windows und macOS werden beim Bauen automatisch installiert und ausprobiert. Auf echten Windows- und Mac-Computern und mit
-NVIDIA-Grafikkarten ist PenPal **noch nicht getestet**.
+## Leicht anfangen
+
+**Das Tutorial begleitet dich durch deine erste Arbeit.** Es markiert in elf Schritten immer genau die Stelle, an der es weitergeht.
+Du arbeitest dabei ganz normal und kannst es jederzeit beenden. Neben den Bedienelementen erklärt ein **?**, was sie tun.
+
+<img src="docs/img/de-tutorial.webp" alt="Das Tutorial hebt den Bereich Texte prüfen hervor, daneben erklärt eine Sprechblase den Schritt 8 von 11" width="900">
+
+> [!TIP]
+> **Ausprobieren ohne Risiko:** Schreib selbst zwei, drei kurze Antworten von Hand, fotografiere sie und lass sie bewerten. So
+> siehst du ohne eine einzige echte Schülerarbeit, ob PenPal zu dir passt.
+
+## Stell es ein, wie du arbeitest
+
+| Du bestimmst | Möglichkeiten |
+|---|---|
+| **Maßstab** | Eigene Vorgaben, Strenge (großzügig, normal, streng), Ton der Rückmeldung (ermutigend, sachlich, direkt) |
+| **Notenskala** | Europäische Schulen (A–FX, 0–10), deutsche Noten 1–6, 0–15 Punkte, Dezimalnoten, Prozent oder deine eigene Skala |
+| **Gründlichkeit** | Wie lange die KI nachdenkt, für alle Aufgaben oder nur für die schwierigen |
+| **Zweite Meinung** | Ein zweites KI-Modell bewertet unabhängig und zeigt, wo es anders urteilt (zunächst aus) |
+| **Tempo** | Schritt für Schritt oder als *Schnellkorrektur*: lesen, zuordnen und bewerten in einem Durchgang |
+| **Rückmeldebogen** | Welche Bausteine er enthält |
+| **KI-Motor und Modell** | Die Einrichtung schlägt vor, was zu deinem Computer passt, mit Grund, Downloadgröße und erwarteter Zeit. Beides ist später tauschbar. |
+| **Oberfläche** | Deutsch oder Englisch, hell oder dunkel, Schriftgröße, mit oder ohne Erklärtexte |
+
+<img src="docs/img/de-engines.webp" alt="Einrichtung: drei KI-Motoren zur Wahl, jeweils mit Modell, Downloadgröße, erwarteter Zeit sowie Vor- und Nachteil; einer ist für diesen Computer empfohlen" width="900">
+
+<details>
+<summary><b>Mehr zu den Einstellungen</b>: Modelle und Darstellung</summary>
+<br>
+<img src="docs/img/de-models.webp" alt="KI-Modell wechseln: ein Modell für alles oder mehrere, dazu die zweite Meinung und das Modell für den Assistenten" width="900">
+<img src="docs/img/de-settings.webp" alt="Einstellungen: KI-Modell, Darstellung, Größe, Farben und wie PenPal liest" width="900">
+</details>
+
+**Für Europäische Schulen** liest PenPal die amtlichen Bewertungskriterien aus dem offiziellen Lehrplan. **PenPal lernt sichtbar:**
+Änderst du Vorschläge öfter auf dieselbe Weise, schlägt es eine Regel vor. Du kannst sie lesen, ändern und löschen.
+
+## Datenschutz
+
+- **Schülerarbeiten verlassen den Computer nicht.** PenPal nutzt das Internet nur für Programme, Modelle und Updates und um offizielle
+  Lehrpläne zu holen.
+- **Auch die KI bekommt beim Bewerten keine Namen.** Namen im Text werden ersetzt, Namen auf Fotos abgedeckt. Im Zweifel verbirgt
+  PenPal lieber zu viel als zu wenig.
+- **Privater Modus:** Mit einer PIN zeigt der Bildschirm nur Kürzel wie „S-06“, praktisch im Lehrerzimmer oder am Beamer.
+- **Verschlüsselung** der gespeicherten Daten lässt sich einschalten. Ausgegebene Dateien (Word, PDF, Excel) bleiben lesbar.
+- **Sichtbar und löschbar:** Alles liegt in gewöhnlichen Ordnern unter `Dokumente/PenPal`. Für jede Klasse kannst du ein Löschdatum setzen,
+  an das PenPal dich erinnert.
+- **Offen:** Der Quelltext ist einsehbar. KI-Inhalte sind im Fenster und auf dem Bogen gekennzeichnet.
+
+<img src="docs/img/de-private.webp" alt="Privater Modus: Statt der Namen stehen Kürzel wie S-06 in der Liste" width="900">
+
+> [!IMPORTANT]
+> **Bevor du echte Schülerarbeiten einliest:** Binde die Schulleitung und die oder den Datenschutzbeauftragten ein, besonders auf einem
+> privaten Computer. Nach der EU-KI-Verordnung ist KI, die Lernergebnisse bewertet, grundsätzlich Hochrisiko. PenPal ist als
+> vorbereitendes Werkzeug gebaut; ob die Ausnahme dafür greift, ist rechtlich nicht geklärt. Das ist keine Rechtsberatung.
+> Einzelheiten: [`docs/KONZEPT.md`](docs/KONZEPT.md#recht-keine-rechtsberatung).
+
+## Was du vorher wissen solltest
+
+| Grenze | Was das für dich heißt |
+|---|---|
+| **Die KI verbessert beim Lesen viele Rechtschreibfehler still**, 24 von 33 in einer kleinen eigenen Messung. | Sprache in Handschrift beurteilst du am Foto. PenPal weist darauf hin. Getippte Arbeiten sind nicht betroffen. |
+| **Sie liest nicht fehlerfrei.** | Das Prüfen der Texte ist ein eigener Schritt, mit dem Foto daneben. |
+| **Nicht jeder Computer ist schnell genug.** Ohne Grafikkarte kann eine Seite mehrere Minuten dauern. | Plane Rechenzeit ein. Mit 8 GB passt nur ein kleines Modell. Seine Punktvorschläge sind nur ein grober Anhaltspunkt. |
+| **Es ist eine Tester-Version.** Benutzt wird PenPal bisher unter Linux mit einer AMD-Grafikkarte. | Die Pakete für Windows und macOS werden beim Bauen automatisch ausprobiert. Auf echten Windows- und Mac-Computern und mit NVIDIA-Karten ist PenPal **noch nicht getestet**. Deine Rückmeldung hilft. |
 
 ## Installieren
 
-Lade das Paket für dein System von den [Veröffentlichungen](https://github.com/Shinowak/penpal-public/releases) und folge
-[`docs/INSTALL.md`](docs/INSTALL.md). Beim ersten Start richtet PenPal die KI ein und erklärt jeden Schritt.
+1. Lade das Paket für dein System von den [Veröffentlichungen](https://github.com/Shinowak/penpal-public/releases), gut 1 GB.
+2. Folge [`docs/INSTALL.md`](docs/INSTALL.md). Windows und macOS warnen beim ersten Start, weil PenPal nicht kostenpflichtig signiert ist. Dort steht,
+   was zu tun ist.
+3. Beim ersten Start prüft PenPal deinen Computer, richtet die KI ein und erklärt jeden Schritt. Das Modell wird dabei einmalig heruntergeladen,
+   je nach Computer etwa 3 bis 25 GB.
 
 | Dein Computer | Diesen KI-Motor schlägt die Einrichtung vor |
 |---|---|
@@ -117,26 +224,10 @@ python3 -m venv --system-site-packages .venv
 Unter Linux nutzt PenPal GTK und WebKit der Distribution (`python-gobject`, `webkit2gtk-4.1`).
 </details>
 
-## Datenschutz
-
-- **Schülerarbeiten verlassen den Computer nie.** PenPal nutzt das Internet nur für Programme, Modelle und Updates und um
-  offizielle Lehrpläne zu holen.
-- **Namen werden vor dem Bewerten verborgen.** Namen im Text werden unkenntlich gemacht, Namen auf Fotos
-  abgedeckt. Im Zweifel verbirgt PenPal lieber zu viel als zu wenig.
-- **Alles ist sichtbar und löschbar.** Die Daten liegen in gewöhnlichen Ordnern unter `Dokumente/PenPal`, und PenPal
-  kann dich für jede Klasse an ein Löschdatum erinnern.
-- **KI-Inhalte sind gekennzeichnet**, im Fenster und auf dem Rückmeldebogen.
-
-> [!IMPORTANT]
-> PenPal ist keine Rechtsberatung. Nach der EU-KI-Verordnung ist KI, die Lernergebnisse bewertet, grundsätzlich
-> Hochrisiko. PenPal ist als vorbereitendes Werkzeug gebaut; ob die Ausnahme für solche Werkzeuge greift, ist rechtlich
-> nicht geklärt. Binde vor dem Einsatz mit echten Schülerarbeiten die Schulleitung und die oder den
-> Datenschutzbeauftragten ein. Einzelheiten: [`docs/KONZEPT.md`](docs/KONZEPT.md#recht-keine-rechtsberatung).
-
 ## Mitmachen
 
-Fehler gefunden oder etwas vermisst? Eröffne ein [Issue](https://github.com/Shinowak/penpal-public/issues), bitte **ohne Namen,
-Fotos oder Texte von Schüler:innen**. Größere Änderungen bitte vorher in einem Issue besprechen. Beiträge stehen unter
+Ausprobiert, einen Fehler gefunden oder etwas vermisst? Eröffne ein [Issue](https://github.com/Shinowak/penpal-public/issues), bitte **ohne
+Namen, Fotos oder Texte von Schüler:innen**. Größere Änderungen bitte vorher in einem Issue besprechen. Beiträge stehen unter
 derselben Lizenz.
 
 Zum Weiterlesen: [Konzept](docs/KONZEPT.md) · [Regeln der Oberfläche](docs/DESIGN.md) · [Entscheidungen](docs/adr/) ·
